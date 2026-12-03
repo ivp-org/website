@@ -102,6 +102,7 @@ footer a{color:var(--mute)}
 .vlist{display:none;flex-basis:100%;text-align:left;line-height:1.5}
 .js .vlist{position:absolute;left:-9999px}@media(max-width:719px){.js .vlist{position:static}}
 .vlist{display:block}
+@media(max-width:719px){.hero{padding-top:80px}.hero h1{font-size:clamp(28px,8.6vw,40px);margin-bottom:10px}.hl{font-size:15px;line-height:1.45;margin-bottom:14px}.hnote{display:none}.castle{min-height:44svh}.vlegend>span:not(.vlist){display:none}.vlegend .vlist{font-size:12.5px;text-align:center}.castle figcaption{padding:6px 16px 10px}.buildhint{top:22%;font-size:22px}}
 .temple{max-width:1000px;margin:8px auto 0}
 .ped{height:0;border-left:min(500px,50vw - 16px) solid transparent;border-right:min(500px,50vw - 16px) solid transparent;border-bottom:clamp(60px,9vw,110px) solid var(--navy);position:relative}
 .ped span{position:absolute;left:50%;top:clamp(26px,4.4vw,56px);transform:translateX(-50%);color:var(--gold);font-family:Archivo,Inter,sans-serif;font-stretch:112%;font-weight:800;font-size:clamp(15px,2vw,24px);white-space:nowrap}
@@ -658,7 +659,9 @@ const ez=x=>1-(1-x)**3,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
 function progress(){if(rm)return 1;const r=wrap.getBoundingClientRect(),tot=wrap.offsetHeight-innerHeight;return tot>0?cl(-r.top/tot/.85):1}
 function draw(){
   const p=progress();if(p===last)return;last=p;
-  const t=p*TOTAL,xa=-TX/S,xb=(cv.width-TX)/S;
+  const t=p*TOTAL,front=Math.min(X1+20,Math.max(X0,(t-700)/2.1+20));
+  if(narrow){const hw=cv.width/2/S;TX=cv.width/2-cl(front-120,VX0+hw,VX0+VW-hw)*S}
+  const xa=-TX/S,xb=(cv.width-TX)/S;
   ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);
   ctx.setTransform(S,0,0,S,TX,TY);
   /* Vltava */
@@ -678,20 +681,20 @@ function draw(){
     if(fin>0){ctx.globalAlpha=fin;ctx.fillStyle=col.bg;gates.forEach(g=>ctx.fill(g));wins.forEach(([x,y,w,h])=>ctx.fillRect(x,y,w,h));
     ctx.fillStyle=col.ink;ctx.globalAlpha=fin*.4;piers.forEach(px=>{ctx.fillRect(px-4,DECK-14,8,14);ctx.beginPath();ctx.arc(px,DECK-19,4.5,0,7);ctx.fill();ctx.fillRect(px-6,DECK-4,12,4)});ctx.globalAlpha=1}
   /* cesta od projektu k finální realizaci: šipka po hladině s textem uprostřed */
-  const front=Math.min(X1+20,Math.max(X0,(t-700)/2.1+20));
   {const dprb=Math.min(2,devicePixelRatio||1),fb=Math.max(16*dprb,26*S),fsm=Math.max(12*dprb,15*S),fm=Math.max(13*dprb,17*S),Y=452;
    const lab=(txt,sub,x,show)=>{if(show<=0)return;ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=show;ctx.textAlign='center';
-     ctx.fillStyle=col.ink;ctx.font=`800 ${fb}px Archivo, Inter, sans-serif`;ctx.fillText(txt,TX+x*S,TY+418*S);
-     ctx.globalAlpha=show*.7;ctx.font=`500 ${fsm}px Inter, system-ui, sans-serif`;ctx.fillText(sub,TX+x*S,TY+418*S+fsm*1.35);ctx.restore()};
+     ctx.fillStyle=col.ink;ctx.font=`800 ${fb}px Archivo, Inter, sans-serif`;const tw=ctx.measureText(txt).width;ctx.font=`500 ${fsm}px Inter, system-ui, sans-serif`;const hw2=Math.max(tw,ctx.measureText(sub).width)/2+8*dprb;ctx.font=`800 ${fb}px Archivo, Inter, sans-serif`;x=(TX+x*S);x=Math.min(cv.width-hw2,Math.max(hw2,x));ctx.fillText(txt,x,TY+418*S);
+     ctx.globalAlpha=show*.7;ctx.font=`500 ${fsm}px Inter, system-ui, sans-serif`;ctx.fillText(sub,x,TY+418*S+fsm*1.35);ctx.restore()};
    lab('Projekt','úvodní analýza',80,cl(t/400));
    lab('Finální realizace','reálný výsledek',1470,cl((t-END+300)/500));
    ctx.font=`600 ${fm}px Inter, system-ui, sans-serif`;
-   const msg='Od projektu až po finální realizaci. Jsme tam, kde nás potřebujete.',mw=ctx.measureText(msg).width/S,mx=(X0+X1)/2+60,g0=mx-mw/2-14,g1=mx+mw/2+14,A0=X0+70,A1=X1+10;
+   const msg=narrow?['Od projektu až po finální realizaci.','Jsme tam, kde nás potřebujete.']:['Od projektu až po finální realizaci. Jsme tam, kde nás potřebujete.'],mw=Math.max(...msg.map(m=>ctx.measureText(m).width))/S,mx=narrow?(cv.width/2-TX)/S:(X0+X1)/2+60,g0=mx-mw/2-14,g1=mx+mw/2+14,A0=X0+70,A1=X1+10;
    const head=Math.min(A1,A0+(front-X0)/(X1+20-X0)*(A1-A0));
    if(head>A0+2){ctx.strokeStyle=col.gold;ctx.lineWidth=2.5;ctx.beginPath();
-     ctx.moveTo(A0,Y);ctx.lineTo(Math.min(head,g0),Y);if(head>g1){ctx.moveTo(g1,Y);ctx.lineTo(head,Y)}ctx.stroke();
-     if(head<g0||head>g1){ctx.fillStyle=col.gold;ctx.beginPath();ctx.moveTo(head+10,Y);ctx.lineTo(head-3,Y-6);ctx.lineTo(head-3,Y+6);ctx.closePath();ctx.fill()}}
-   const mo=cl((head-g0)/(g1-g0));if(mo>0){ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=mo;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=col.ink;ctx.fillText(msg,TX+mx*S,TY+Y*S);ctx.restore()}}
+     ctx.moveTo(A0,Y);ctx.lineTo(narrow?head:Math.min(head,g0),Y);if(!narrow&&head>g1){ctx.moveTo(g1,Y);ctx.lineTo(head,Y)}ctx.stroke();
+     if(narrow||head<g0||head>g1){ctx.fillStyle=col.gold;ctx.beginPath();ctx.moveTo(head+10,Y);ctx.lineTo(head-3,Y-6);ctx.lineTo(head-3,Y+6);ctx.closePath();ctx.fill()}}
+   if(narrow){const mo2=cl((head-A0)/(A1-A0)*3-.4);if(mo2>0){ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=mo2;ctx.textAlign='left';ctx.textBaseline='top';ctx.fillStyle=col.ink;const y0=Math.max(8*dprb,TY-msg.length*fm*1.35-4*dprb);msg.forEach((m,i)=>ctx.fillText(m,16*dprb,y0+i*fm*1.35));ctx.restore()}}
+   const mo=narrow?0:cl((head-g0)/(g1-g0));if(mo>0){ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=mo;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=col.ink;msg.forEach((m,i)=>ctx.fillText(m,TX+mx*S,TY+Y*S+(i-(msg.length-1)/2)*fm*1.3));ctx.restore()}}
   /* tři lidé jdou po mostě, jak se staví: člověk z území, obec, investor */
   {const lead=front-150;
    if(lead>X0+20){const people=[{h:34,c:col.ink},{h:38,c:col.gold},{h:35,c:col.ink}];ctx.lineCap='round';
