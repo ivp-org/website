@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Institut veřejných projektů</title>
+<meta name="description" content="Institut veřejných projektů: nezávislá odborná platforma pro veřejné projekty. Řízení přípravy infrastruktury, dozor a správa rizik v území.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: klidná autorita, luxusní minimalismus, věcnost NKÚ
+   IDEA: životní cyklus konfliktu — šest desek od obavy k soudu, IVP zasahuje na každé
+   PICTURE: 3D stoh, který při scrollu roste zdola nahoru; náklady rostou, ochota úřadů klesá
+   COLOUR and TYPE: IVP standard #f3f4f8, navy #0c224b, zlatá #b8923a, modrá #1f6fe0 pro ochotu úřadů; Archivo široké 800 + Inter
+   LAYOUT: připnutá scéna, výsledek, křivky nákladů, východisko, pilíř, postup, etika, tým, kontakt */
+:root{color-scheme:light dark;--bg:light-dark(#f3f4f8,#08142c);--card:light-dark(#fff,#0f1f3f);--ink:light-dark(#0c224b,#eef1f8);--mute:light-dark(#5b6780,#9aa6c0);--line:light-dark(#d9dde8,#22355c);--gold:#b8923a;--gold2:light-dark(#e6d3a6,#5e4a1f);--win:light-dark(#efe4cb,#3a3020);--blue:light-dark(#1f6fe0,#5c9bff);--red:light-dark(#a8322a,#e0766d);--navy:#0c224b;--plate:light-dark(rgba(255,255,255,.86),rgba(20,38,74,.86))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wide{font-family:Archivo,Inter,sans-serif;font-stretch:112%;font-weight:800;letter-spacing:-.02em;line-height:.92}
+.band{padding:clamp(56px,8vw,120px) max(5vw,16px)}
+.alt{background:var(--card)}
+.in{max-width:1240px;margin:0 auto}
+.top{position:fixed;inset:0 0 auto;z-index:20;height:4px;background:var(--navy)}
+nav{position:fixed;top:4px;left:0;right:0;z-index:19;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px max(5vw,16px);flex-wrap:wrap;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px)}
+nav b{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;font-size:18px;letter-spacing:.02em}
+.lg{display:block;height:52px;width:auto}.lg-d{display:none}
+:root[data-theme=dark] .lg-l{display:none}:root[data-theme=dark] .lg-d{display:block}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lg-l{display:none}:root:not([data-theme=light]) .lg-d{display:block}}
+.clogo{height:clamp(72px,8vw,108px);width:auto;margin-bottom:32px;display:block}
+.ghost{display:none}
+nav .links{display:flex;gap:22px;flex-wrap:wrap;font-size:14px}
+nav .links a{text-decoration:none;color:var(--mute)}nav .links a:hover{color:var(--ink)}
+/* hero s hradem */
+:root{--pers:light-dark(#2d64a8,#86b4ee);--goldink:light-dark(#86661f,#d9b56a);--hillc:light-dark(#e4e8f1,#12244a);--winc:light-dark(#c9d2e4,#2a4170)}
+html{overflow-x:clip}
+:focus-visible{outline:3px solid var(--goldink);outline-offset:3px}
+.cta{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:4px;background:var(--navy);color:#fff;text-decoration:none;font-weight:600;white-space:nowrap;transition:background .2s}
+.cta:hover{background:#1a3a75}.cta:active{transform:translateY(1px)}
+.cta.sm{min-height:40px;padding:0 16px;font-size:14px;color:#fff!important}
+.cta.light{background:var(--gold);color:var(--navy)}.cta.light:hover{background:#cfa64d}
+.hero{height:100svh;min-height:560px;display:flex;flex-direction:column;justify-content:space-between;padding:100px 0 0;overflow:hidden}
+.hin{padding:0 max(5vw,16px);box-sizing:border-box;max-width:calc(1240px + 2*max(5vw,16px))}
+.castle figcaption{padding:10px max(5vw,16px) 16px}
+.hin{max-width:1240px;margin:0 auto;width:100%}
+.hero h1{font-family:Archivo,Inter,sans-serif;font-stretch:112%;font-weight:800;letter-spacing:-.02em;font-size:clamp(34px,min(4.6vw,7.2svh),72px);line-height:1.02;margin:0 0 14px;max-width:19ch;overflow-wrap:break-word;text-wrap:balance}
+.hl{font-size:clamp(16px,1.4vw,19px);color:var(--mute);max-width:62ch;margin:0 0 20px}
+.hact{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.hnote{font-size:14px;color:var(--mute)}
+.castle{margin:8px auto 0;width:100%;max-width:none;flex:1;min-height:0;display:flex;flex-direction:column}
+.castle svg{width:100%;flex:1;min-height:0;display:block}
+.castle figcaption{font-size:13px;color:var(--mute);padding:10px 0 18px;text-align:right;max-width:1240px;margin:0 auto}
+.rise{transform-box:fill-box;transform-origin:50% 100%;animation:rise 1.1s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d)}
+@keyframes rise{from{transform:scaleY(0);opacity:0}}
+.draw{stroke-dasharray:1400;animation:draw 1.6s ease-out both}
+@keyframes draw{from{stroke-dashoffset:1400}}
+.grid{opacity:.5;animation:fadeg 2.6s ease-out 1.6s both}
+@keyframes fadeg{to{opacity:.12}}
+.scaf{animation:fadeg2 1s ease-out 2.2s both}@keyframes fadeg2{to{opacity:0}}
+.crane{transform-box:fill-box;transform-origin:0% 100%;animation:crane 1.4s cubic-bezier(.2,.7,.2,1) .3s both}
+@keyframes crane{from{transform:scaleY(0)}}
+.areas{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:16px}
+.area.main{grid-row:span 2;display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:320px}
+.mbig{font-family:Archivo,Inter,sans-serif;font-stretch:112%;font-weight:800;font-size:clamp(28px,3.2vw,44px);line-height:1.04;color:#fff}
+.area{background:var(--card);padding:26px 24px;border-top:3px solid var(--line)}
+.area.main{background:var(--navy);color:#fff;border-top-color:var(--gold)}
+.area h3{margin:6px 0 8px;font-size:21px;line-height:1.25}.area p{margin:0;color:var(--mute)}.area.main p{color:#c4cce0}
+.area .tag{font-size:13px;font-weight:600;color:var(--gold)}
+.steps .app{margin-top:8px;font-size:14px;color:var(--ink);border-top:1px solid var(--line);padding-top:8px}
+.princ{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.princ div{padding:20px 16px 22px 0;margin-right:16px;border-right:1px solid var(--line)}.princ div:last-child{border:0;margin:0}
+.princ b{font-size:18px}.princ p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.bounds{margin-top:48px;background:var(--card);padding:28px}
+.bounds h3{margin:0 0 14px;font-size:20px}
+.nots{display:flex;flex-wrap:wrap;gap:10px}
+.nots span{border:1px solid var(--red);color:var(--red);padding:8px 14px;border-radius:40px;font-size:14.5px}
+.faq{max-width:860px}
+.faq details{border-top:1px solid var(--line);padding:4px 0}.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;font-size:19px;font-weight:600;padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::after{content:'+';color:var(--goldink);font-size:24px;line-height:1}.faq details[open] summary::after{content:'–'}
+.faq p{margin:0 0 18px;color:var(--mute);max-width:65ch}
+.reg{width:100%;max-width:860px;border-collapse:collapse;font-size:16px}
+.reg th{text-align:left;font-size:14px;color:var(--mute);font-weight:600;padding:10px 0;border-bottom:2px solid var(--ink)}
+.reg td{padding:14px 0;border-bottom:1px solid var(--line)}.reg td:last-child{color:var(--mute)}
+footer a{color:var(--mute)}
+@media(max-width:900px){.areas,.princ{grid-template-columns:minmax(0,1fr)}.area.main{grid-row:auto;min-height:0}.princ div{border-right:0;margin-right:0;border-bottom:1px solid var(--line)}}
+@media(max-width:600px){.hero{padding-top:90px}.cta.sm{display:none}.lg{height:40px}}
+@media(prefers-reduced-motion:reduce){.rise,.draw,.grid,.scaf,.crane{animation:none}.scaf{opacity:0}.grid{opacity:.12}}
+.castle canvas{display:none;width:100%;flex:1;min-height:0}
+.js .castle canvas{display:block}.js .castle-static{display:none}
+.js .heroscroll{height:420vh;position:relative}.js .heroscroll .hero{position:sticky;top:0}
+.castle{position:relative}.buildhint span{display:block;font-size:14px;font-weight:400;color:var(--mute);margin-top:4px}
+.buildhint{position:absolute;left:50%;top:38%;transform:translateX(-50%);text-align:center;font-family:Archivo,Inter,sans-serif;font-stretch:112%;font-weight:800;font-size:clamp(22px,2.6vw,34px);color:var(--ink);transition:opacity .3s;pointer-events:none;white-space:nowrap}
+.buildhint{display:none}.js .buildhint{display:block}
+@media(prefers-reduced-motion:reduce){.js .heroscroll{height:auto}.buildhint{display:none}}
+.vlegend{display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center;font-size:14px;color:var(--mute)}
+.vlegend .lg-g::before,.vlegend .lg-p::before{content:'';display:inline-block;width:14px;height:8px;margin-right:8px;vertical-align:1px;background:var(--gold)}
+.vlegend .lg-p::before{background:var(--pers)}
+.vlist{display:none;flex-basis:100%;text-align:left;line-height:1.5}
+.js .vlist{position:absolute;left:-9999px}@media(max-width:719px){.js .vlist{position:static}}
+.vlist{display:block}
+.temple{max-width:1000px;margin:8px auto 0}
+.ped{height:0;border-left:min(500px,50vw - 16px) solid transparent;border-right:min(500px,50vw - 16px) solid transparent;border-bottom:clamp(60px,9vw,110px) solid var(--navy);position:relative}
+.ped span{position:absolute;left:50%;top:clamp(26px,4.4vw,56px);transform:translateX(-50%);color:var(--gold);font-family:Archivo,Inter,sans-serif;font-stretch:112%;font-weight:800;font-size:clamp(15px,2vw,24px);white-space:nowrap}
+.arch{height:clamp(14px,2vw,22px);background:var(--gold);margin:4px 0 6px}
+.cols{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(8px,2vw,26px);padding:0 clamp(6px,2vw,22px);height:clamp(300px,40vw,400px)}
+.col{display:flex;flex-direction:column;transform-origin:50% 100%;transition:transform .9s cubic-bezier(.2,.7,.2,1) calc(var(--i)*.12s),opacity .6s calc(var(--i)*.12s)}
+.col .cap{display:grid;place-items:center;height:clamp(26px,3vw,36px);background:var(--gold);color:var(--navy);font-weight:800;font-family:Archivo,Inter,sans-serif;font-size:clamp(13px,1.5vw,17px);margin:0 -4px}
+.col .shaft{flex:1;background:repeating-linear-gradient(90deg,var(--navy) 0 18%,#16306a 18% 22%);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.col .shaft span{writing-mode:vertical-rl;transform:rotate(180deg);color:#fff;font-weight:600;font-size:clamp(12px,1.5vw,16px);line-height:1.15;max-height:100%;text-align:center}
+.steps3 i{display:block;height:clamp(8px,1.2vw,12px);background:var(--navy);margin:3px auto 0;opacity:.85}
+.steps3 i:nth-child(1){width:96%}.steps3 i:nth-child(2){width:98%;opacity:.7}.steps3 i:nth-child(3){width:100%;opacity:.55}
+.js .temple:not(.in) .col{transform:scaleY(0);opacity:0}
+@media(prefers-reduced-motion:reduce){.col{transition:none}.js .temple:not(.in) .col{transform:none;opacity:1}}
+.person.muted{background:transparent;border:1px dashed var(--line);color:var(--mute)}
+.person.muted b{color:var(--mute)}.person.muted span{color:var(--mute);font-weight:500}
+.person.muted li{color:var(--mute);opacity:.75}
+.book{position:fixed;inset:0;z-index:50;background:rgba(8,20,44,.55);display:grid;place-items:center;padding:16px}
+.book[hidden],.bform[hidden],.bslots[hidden]{display:none}
+.bookin{position:relative;background:var(--card);width:min(640px,100%);max-height:calc(100svh - 32px);overflow:auto;padding:28px clamp(18px,4vw,34px);border-top:4px solid var(--gold);box-shadow:0 30px 80px -30px rgba(0,0,0,.5)}
+.bookin h2{font-size:30px;margin:0 0 6px}.bsub{color:var(--mute);margin:0 0 18px}
+.bx{position:absolute;right:10px;top:8px;width:44px;height:44px;border:0;background:none;font-size:28px;color:var(--mute);cursor:pointer}
+.bdays{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.bdays button{flex:none;scroll-snap-align:start;min-width:72px;min-height:56px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;cursor:pointer;font:600 14px Inter,sans-serif;line-height:1.2}
+.bdays button small{display:block;font-weight:400;color:var(--mute);font-size:12.5px}
+.bdays button[aria-selected=true]{background:var(--navy);color:#fff;border-color:var(--navy)}.bdays button[aria-selected=true] small{color:#c4cce0}
+.bslots{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin:16px 0 8px}
+.bslots button{min-height:46px;border:1px solid var(--gold);background:transparent;color:var(--ink);border-radius:6px;font:600 15px Inter,sans-serif;cursor:pointer}
+.bslots button:hover{background:var(--gold);color:var(--navy)}
+.bform{display:grid;gap:12px;margin-top:8px}.bform label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.bform input,.bform textarea{font:16px Inter,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.bpick{margin:0;font-weight:700;font-size:18px}.bact{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.bback{min-height:48px;border:0;background:none;color:var(--mute);text-decoration:underline;cursor:pointer;font:15px Inter,sans-serif}
+.bnote,.bfoot{font-size:13px;color:var(--mute);margin:6px 0 0}
+.bcopytext{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:12px;font:13px/1.5 Inter,sans-serif;color:var(--ink);margin:8px 0 10px}
+.bnote p{margin:0}
+.area.dig{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:24px;border-top-color:var(--gold);background:var(--card)}
+.area.dig .sys{border-left:1px solid var(--line);padding-left:20px}.area.dig .sys b{font-family:Archivo,Inter,sans-serif;font-stretch:112%;font-size:20px}
+.area.dig .sys p{margin-top:6px;font-size:15px}
+@media(max-width:900px){.area.dig{grid-template-columns:minmax(0,1fr)}.area.dig .sys{border-left:0;border-top:1px solid var(--line);padding:12px 0 0}}
+.bounds3{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 40px;font-family:Archivo,Inter,sans-serif;font-stretch:112%;font-size:clamp(18px,2vw,26px);padding:6px 0 40px;border-bottom:1px solid var(--line);margin-bottom:40px;text-align:center}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.path{background:var(--card);padding:30px 28px;border-top:3px solid var(--navy);display:flex;flex-direction:column;gap:12px}
+.path.town{border-top-color:var(--gold)}
+.path .tag{font-size:14px;font-weight:600;color:var(--goldink)}
+.path h3{margin:0;font-size:24px;line-height:1.2}
+.path ul{margin:0;padding:0;list-style:none}.path li{padding:8px 0 8px 18px;border-top:1px solid var(--line);position:relative}
+.path li::before{content:'';position:absolute;left:0;top:19px;width:8px;height:2px;background:var(--gold)}
+.path .who{margin:0;font-size:15px;color:var(--mute)}
+.path .cta{align-self:flex-start;margin-top:auto}
+@media(max-width:900px){.paths{grid-template-columns:minmax(0,1fr)}}
+/* scéna */
+.scroller{height:880vh;position:relative}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}
+.back{position:absolute;left:max(5vw,16px);top:15vh;font-size:clamp(52px,11vw,170px);color:var(--ink);z-index:1;white-space:nowrap}
+.front{position:absolute;right:max(5vw,16px);bottom:17vh;font-size:clamp(44px,10vw,160px);color:transparent;-webkit-text-stroke:1.5px var(--ink);z-index:5;white-space:nowrap;pointer-events:none}
+.ghost{position:absolute;left:max(5vw,16px);bottom:6vh;font-size:clamp(26px,4.6vw,68px);color:var(--ink);opacity:.07;z-index:1;white-space:nowrap}
+.persp{position:relative;z-index:3;width:min(56vw,400px);aspect-ratio:1;perspective:1600px}
+.obj{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.plate{position:absolute;inset:0;border-radius:6px;background:var(--plate);border:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(12,34,75,.45);transition:border-color .4s,opacity .25s,transform .3s ease-out}
+.plate.on{border-color:var(--gold)}
+.plate svg{width:100%;height:100%;display:block;color:var(--ink)}
+.plate i{position:absolute;left:14px;top:10px;font:600 12px Inter,sans-serif;font-style:normal;color:var(--mute)}
+.plate.on i{color:var(--gold)}
+.plate.res{background:var(--card);border-color:var(--gold)}
+.cap{position:absolute;z-index:6;left:max(5vw,16px);bottom:max(8vh,56px);width:min(380px,82vw);background:var(--card);border-top:2px solid var(--gold);padding:16px 20px;box-shadow:0 20px 40px -24px rgba(12,34,75,.35)}
+.cap small{display:block;color:var(--goldink);font-weight:600;font-size:13px}
+.cap h3{margin:4px 0 6px;font-size:20px;line-height:1.2}
+.cap p{margin:0;font-size:15px;color:var(--mute)}
+.cap .lbl{margin-top:10px;font-size:13px;font-weight:600;color:var(--ink)}
+.cap ul{margin:4px 0 0;padding:0;list-style:none;font-size:14.5px}
+.cap li{padding:5px 0 5px 18px;border-top:1px solid var(--line);position:relative}
+.cap li::before{content:'';position:absolute;left:0;top:14px;width:8px;height:2px;background:var(--gold)}
+.meters{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:center;font-size:12.5px;color:var(--mute);margin-top:10px}
+.meter{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.meter span{display:block;height:100%;border-radius:3px;transition:width .5s}
+.ladder{display:flex;gap:4px;margin-top:12px}.ladder span{flex:1;height:3px;background:var(--line)}.ladder span.on{background:var(--gold)}
+.mini{margin-top:12px;display:grid;gap:6px;font-size:13px}
+.mini div{height:30px;background:var(--line);border-radius:4px;display:flex;align-items:center;padding:0 10px;justify-content:space-between}
+.mini div.ivp{background:linear-gradient(90deg,var(--gold) 0 50%,var(--gold2) 50% 70%,transparent 70%);color:#fff}
+.mini div.ivp span:last-child{color:var(--ink)}
+.foot{font-size:12.5px;color:var(--mute);margin-top:8px}
+.hint{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);font-size:13px;color:var(--mute);z-index:6}
+/* sekce */
+h2{font-size:clamp(34px,5vw,52px);margin:0 0 18px;text-wrap:balance;line-height:1.05}
+.kick{display:block;width:56px;height:2px;background:var(--gold);margin-bottom:22px}
+.eyebrow{display:block;color:var(--goldink);font-weight:600;font-size:14px;margin-bottom:8px}
+.lead{font-size:18px;max-width:66ch;color:var(--mute);margin:0 0 40px}
+.say{font-size:clamp(24px,3.4vw,42px);line-height:1.18;letter-spacing:-.01em;max-width:30ch;margin:0 0 14px;font-weight:500}
+.say em{font-style:normal;color:var(--gold)}
+.chart{margin-top:44px;max-width:980px}
+.track{position:relative;height:64px;border-radius:14px;overflow:hidden;margin-bottom:14px}
+.fill{position:absolute;inset:0 auto 0 0;border-radius:14px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font-size:clamp(14px,1.6vw,19px);font-weight:600;white-space:nowrap;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.f-no{background:var(--line);color:var(--ink)}
+.f-ivp{background:var(--gold);color:#fff}
+.f-range{position:absolute;inset:0 auto 0 0;border-radius:14px;background:repeating-linear-gradient(135deg,var(--gold2) 0 8px,transparent 8px 14px);border:1.5px dashed var(--gold);transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.axis{display:flex;justify-content:space-between;border-top:1px dashed var(--line);padding-top:8px;font-size:14px;color:var(--mute)}
+.legend{display:flex;gap:22px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-top:16px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+/* křivky */
+.cost{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:40px;align-items:start}
+.curve{position:relative}
+.curve svg{width:100%;height:auto;display:block}
+.xl{display:flex;justify-content:space-between;font-size:14px;color:var(--ink);padding:6px 0 0}
+.phases div{padding:0 0 22px;transition:opacity .3s,transform .3s}
+.phases b{display:block;font-size:20px;margin-bottom:4px}
+.phases p{margin:0;color:var(--mute)}
+.phases .hot b{color:var(--red)}
+.punch{background:var(--navy);color:#fff;text-align:center;font-weight:600;font-size:clamp(17px,2vw,22px);padding:20px 24px;border-radius:6px;margin-top:36px}
+.src{font-size:13px;color:var(--mute);margin-top:12px}
+/* východisko */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px}
+.stat{background:var(--card);padding:28px 26px;border-top:2px solid var(--gold)}
+.stat .n{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;font-size:clamp(44px,6vw,72px);line-height:1;white-space:nowrap}
+.stat p{margin:12px 0 0;color:var(--mute)}
+/* pilíř */
+.pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:stretch}
+.pil{background:var(--bg);display:flex;flex-direction:column;border-top:3px solid var(--line)}
+.pil .pic{aspect-ratio:4/3;overflow:hidden;background:light-dark(#e7eaf2,#13264a)}
+.pil .pic svg{width:100%;height:100%;display:block}
+.pil .tx{padding:18px 20px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pil .no{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;font-size:15px;color:var(--mute)}
+.pil b{font-size:19px;line-height:1.25}
+.pil p{margin:0;color:var(--mute);font-size:15px}
+.pil.ivp{background:var(--navy);color:#fff;border-top-color:var(--gold)}
+.pil.ivp .no{color:var(--gold)}.pil .no{color:var(--mute)}.pil.ivp p{color:#c4cce0}
+.pil.ivp .pic{background:#13294f}
+.pilin{position:relative}
+.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:1}
+.wires path{fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round}
+.wires circle{fill:var(--gold)}
+.pilin .protects{margin-top:56px;position:relative;z-index:3}
+.deck{z-index:2}
+.protects span{transition:border-color .4s,background .4s,color .4s;position:relative;z-index:2;background:var(--card)}
+.protects span.on{border-color:var(--gold);background:var(--navy);color:#fff}
+.pilscroll{height:400vh;position:relative}
+.pilstage{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:flex-start;padding:92px max(5vw,16px) 16px}
+.pilin{width:100%}
+.pilin h2{margin-bottom:10px}
+.pilcap{margin-bottom:18px;min-height:1.6em;transition:opacity .3s}
+.deck{position:relative;height:420px}
+.deck .pil{position:absolute;left:0;top:0;will-change:transform,opacity;box-shadow:0 22px 44px -26px rgba(12,34,75,.5)}
+.protects{transition:opacity .4s,transform .4s}
+@media(max-width:900px){.pil p{display:none}.pil .tx{padding:12px 14px 14px}.pil b{font-size:15px}.pilin h2{font-size:28px}.pilcap{font-size:15px}.pilin .protects{display:none}}
+.protects{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.protects span{border:1px solid var(--line);padding:8px 14px;border-radius:40px;font-size:14px}
+/* postup */
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:2px solid var(--ink)}
+.steps div{padding:20px 16px 24px 0;margin-right:16px;border-right:1px solid var(--line)}
+.steps div:last-child{border:0;margin:0}
+.steps .no{color:var(--goldink);font-weight:600;font-size:13px}
+.steps b{display:block;font-size:19px;line-height:1.25;margin:4px 0 8px}
+.steps p{margin:0;color:var(--mute);font-size:15px}
+/* etika */
+.zones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.zone{background:var(--card);padding:24px;border-top:3px solid var(--line)}
+.zone.no{border-top-color:var(--red)}.zone.keep{border-top-color:var(--gold)}.zone.act{border-top-color:var(--blue)}
+.zone h3{margin:0 0 10px;font-size:15px;letter-spacing:.02em}
+.zone ul{margin:0;padding:0;list-style:none}.zone li{padding:7px 0;border-top:1px solid var(--line);font-size:15px}
+.rules{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:36px;margin-top:44px}
+.rules ol{margin:0;padding-left:22px}.rules li{padding:6px 0;font-size:16.5px}
+.quote{border-left:3px solid var(--gold);padding:6px 0 6px 22px;font-size:clamp(18px,2vw,22px);line-height:1.45}
+.quote small{display:block;font-size:14px;color:var(--mute);margin-bottom:8px}
+/* tým */
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.person{background:var(--bg);padding:26px 24px}
+.person b{display:block;font-size:19px}.person span{color:var(--gold);font-weight:600;font-size:14px}
+.person ul{margin:14px 0 0;padding:0;list-style:none}.person li{padding:6px 0;border-top:1px solid var(--line);font-size:15px;color:var(--mute)}
+.proof{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:44px;border-top:2px solid var(--ink);padding-top:22px}
+.proof .n{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;font-size:clamp(40px,5vw,64px);line-height:1}
+.proof p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.dark{background:var(--navy);color:#eef1f8}
+.dark .lead{color:#b4bfd6}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:32px;align-items:end}
+.contact .big{font-size:clamp(40px,7vw,96px)}
+.contact dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:16px}
+.contact dt{color:#b4bfd6}
+footer{padding:28px max(5vw,16px);font-size:13px;color:var(--mute);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:900px){.cost,.rules{grid-template-columns:minmax(0,1fr)}.pillars,.proof{grid-template-columns:repeat(2,minmax(0,1fr))}.steps,.zones,.team{grid-template-columns:minmax(0,1fr)}.steps div{border-right:0;margin-right:0;border-bottom:1px solid var(--line)}}
+@media(max-width:600px){.lg{height:34px}.back{top:11vh}.front{bottom:58vh}.cap{bottom:10px;left:10px;right:10px;width:auto;padding:12px 14px}.cap h3{font-size:17px}.cap p{font-size:13.5px}.cap ul{font-size:13px}.cap li{padding:3px 0 3px 16px}.cap li::before{top:11px}.persp{width:min(52vw,240px);margin-top:-40vh}.hint{display:none}nav .links{display:none}.track{height:52px}.fill{padding:0 14px}.xl{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.scroller{height:auto}.stage{position:relative;height:100svh}.plate,.fill,.f-range,.meter span{transition:none}}
+
+/* postup: kroky padají do vody a houpou se */
+.steps{border-top:0;gap:14px;position:relative;padding:34px 0 46px}
+.steps>div{background:var(--card);padding:20px 18px 22px;margin:0;border:0;border-top:3px solid var(--gold);box-shadow:0 18px 30px -22px rgba(12,34,75,.5);position:relative;z-index:2;will-change:transform}
+.steps>div:last-child{border:0;border-top:3px solid var(--gold);margin:0}
+.steps::before{content:"";position:absolute;left:calc(-1*max(5vw,16px));right:calc(-1*max(5vw,16px));top:58%;bottom:0;background:var(--hillc);z-index:1}
+.steps::after{content:"";position:absolute;left:calc(-1*max(5vw,16px));right:calc(-1*max(5vw,16px));top:58%;height:2px;background:var(--line);z-index:3;opacity:.9}
+.rip{position:absolute;height:14px;border:2px solid var(--line);border-radius:50%;z-index:3;pointer-events:none;opacity:0}
+@media(max-width:900px){.steps::before,.steps::after,.rip{display:none}.steps>div{border-bottom:0}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add("js")</script>
+<div class="top"></div>
+<nav><a href="#scena" aria-label="Institut veřejných projektů"><img class="lg lg-l" src="logo.png" alt="IVP — Institut veřejných projektů" width="160" height="45"><img class="lg lg-d" src="logo-white.png" alt="IVP — Institut veřejných projektů" width="160" height="45"></a><div class="links"><a href="#pro-koho">Pro koho</a><a href="#metoda">Metoda</a><a href="#pilir">Čtvrtý pilíř</a><a href="#principy">Principy</a><a href="#reference">Reference</a><a href="#tym">Tým</a><a class="cta sm" href="#kontakt" data-book>Domluvit setkání</a></div></nav>
+
+<div class="heroscroll" id="uvodwrap"><header class="hero" id="uvod">
+  <div class="hin">
+    <h1>Budoucnost České republiky je naším projektem.</h1>
+    <p class="hl">Zveme ke stolu všechny, kterých se projekt týká: lidi v území, obce, úřady i investora. Hledáme řešení společně, protože nové řešení musí sloužit všem.</p>
+    <div class="hact"><a class="cta" href="#kontakt" data-book>Domluvit setkání</a><span class="hnote">Nestojíme na ničí straně. Někteří nám proto říkají ombudsmani dopravy.</span></div>
+  </div>
+  <figure class="castle" aria-label="Karlův most se staví cihlu po cihle">
+    <canvas id="bricks" role="img" aria-label="Karlův most stavěný z kamenů, sedm pilířů nese hodnoty, na kterých se shodneme"></canvas>
+    <svg class="castle-static" viewBox="0 0 1600 470" role="img" aria-label="Karlův most"><rect x="0" y="330" width="1600" height="140" fill="var(--hillc)"/><rect x="120" y="236" width="1280" height="64" fill="var(--navy)"/><rect x="191" y="290" width="18" height="50" fill="var(--navy)"/><rect x="271" y="290" width="18" height="50" fill="var(--navy)"/><rect x="351" y="290" width="18" height="50" fill="var(--navy)"/><rect x="431" y="290" width="18" height="50" fill="var(--navy)"/><rect x="511" y="290" width="18" height="50" fill="var(--navy)"/><rect x="591" y="290" width="18" height="50" fill="var(--navy)"/><rect x="671" y="290" width="18" height="50" fill="var(--navy)"/><rect x="751" y="290" width="18" height="50" fill="var(--navy)"/><rect x="831" y="290" width="18" height="50" fill="var(--navy)"/><rect x="911" y="290" width="18" height="50" fill="var(--navy)"/><rect x="991" y="290" width="18" height="50" fill="var(--navy)"/><rect x="1071" y="290" width="18" height="50" fill="var(--navy)"/><rect x="1151" y="290" width="18" height="50" fill="var(--navy)"/><rect x="1231" y="290" width="18" height="50" fill="var(--navy)"/><rect x="1311" y="290" width="18" height="50" fill="var(--navy)"/><g fill="var(--hillc)"><path d="M120 300 Q160 250 200 300"  fill="var(--bg)"/><path d="M200 300 Q240 250 280 300"  fill="var(--bg)"/><path d="M280 300 Q320 250 360 300"  fill="var(--bg)"/><path d="M360 300 Q400 250 440 300"  fill="var(--bg)"/><path d="M440 300 Q480 250 520 300"  fill="var(--bg)"/><path d="M520 300 Q560 250 600 300"  fill="var(--bg)"/><path d="M600 300 Q640 250 680 300"  fill="var(--bg)"/><path d="M680 300 Q720 250 760 300"  fill="var(--bg)"/><path d="M760 300 Q800 250 840 300"  fill="var(--bg)"/><path d="M840 300 Q880 250 920 300"  fill="var(--bg)"/><path d="M920 300 Q960 250 1000 300"  fill="var(--bg)"/><path d="M1000 300 Q1040 250 1080 300"  fill="var(--bg)"/><path d="M1080 300 Q1120 250 1160 300"  fill="var(--bg)"/><path d="M1160 300 Q1200 250 1240 300"  fill="var(--bg)"/><path d="M1240 300 Q1280 250 1320 300"  fill="var(--bg)"/><path d="M1320 300 Q1360 250 1400 300"  fill="var(--bg)"/></g><path d="M40 345 V128 H120 V345Z M40 118 L80 34 L120 118Z M1400 345 V150 H1468 V345Z M1400 142 L1434 62 L1468 142Z M1492 345 V214 H1540 V345Z" fill="var(--navy)"/></svg>
+    <figcaption class="vlegend"><span class="lg-g">Most stojí na sedmi hodnotách, na kterých se shodneme</span><span>Člověk z území, obec a investor jdou po mostě, jak se staví: dohody platí hned. V cíli nad nimi vyjede česká vlajka.</span><span>Karlův most: 16 oblouků, 15 pilířů, 516 metrů, stavěl se od roku 1357 do roku 1402.</span>
+      <span class="vlist">Bezpečí, zdraví a klid, férovost, důvěra, dostupnost, respekt k přírodě, budoucnost našich dětí.</span></figcaption>
+  <div class="buildhint" id="buildhint">Postav Karlův most<span>od projektu až po finální realizaci</span></div>
+  </figure>
+</header></div>
+<section class="band entry" id="pro-koho"><div class="in">
+  <div class="bounds3"><b>Nejsme lobbisté.</b><b>Nerozhodujeme o variantách.</b><b>Nenahrazujeme stát.</b></div>
+  <div class="paths">
+    <div class="path"><span class="tag">Jsem investor nebo úřad</span><h3>Dozor a správa rizik v území</h3>
+      <ul><li>Diagnostika rizik v území pro konkrétní úsek</li><li>Měsíční registr rizik a závazků v území</li><li>Podklady pro jednání se samosprávami a pro veřejné projednání EIA</li><li>Kontrola konzistence dokumentace EIA</li><li>Briefing pro vedení</li></ul>
+      <a class="cta" href="#kontakt" data-book>Domluvit setkání</a></div>
+    <div class="path town"><span class="tag">Jsem starosta nebo obec</span><h3>Partner u stolu, ne člověk investora</h3>
+      <ul><li>Jednodenní bootcamp pro starosty obcí dotčených velkou stavbou</li><li>Pomoc s plánovací smlouvou a přiměřenými protiplněními</li><li>Srozumitelné informace pro občany a podklady pro zastupitelstvo</li><li>Jeden kontakt, který zná projekt i vaše území</li></ul>
+      <p class="who">Kdo platí? Objednatele každého projektu říkáme předem a zveřejňujeme ho. Vaše obavy předáváme investorovi beze změny.</p>
+      <a class="cta light" href="#kontakt" data-book>Probrat situaci obce</a></div>
+  </div>
+</div></section>
+
+
+<section class="band" id="metoda"><div class="in">
+  <span class="kick"></span>
+  <h2>Základní metoda: řízení přípravy</h2>
+  <p class="lead">Velké projekty státu nestojí na penězích ani na technice. Stojí na přípravě: na datech, na dialogu s územím a na důvěře lidí, kterých se týkají. Metodu jsme vyvinuli na dopravní infrastruktuře a vývoji nových technologií a stejně ji používáme v dalších oblastech.</p>
+  <div class="areas">
+    <div class="area main"><div class="mbig">Jedna metoda.<br>Šest oblastí.</div><div><span class="tag">Základ metody</span><h3>Infrastruktura a území</h3><p>Dálniční sítě, energetická bezpečnost a rozvoj regionů. Dozor v území jako čtvrtý pilíř: hlas území u stolu od prvního dne přípravy.</p></div></div>
+    <div class="area"><h3>Ekonomika a obchodní modely</h3><p>Nový hodnotový růst, technologická produktivita a inovace firem.</p></div>
+    <div class="area"><h3>Český stát a společnost</h3><p>Reforma institucí, demografické výzvy včetně porodnosti a strategické řízení.</p></div>
+    <div class="area"><h3>Příprava měst pro investory</h3><p>Pozemky, sítě, povolení a podpora místních lidí připravené dřív, než investor přijde. Region, který umí rychle říct ano.</p></div>
+    <div class="area"><h3>Reforma školství</h3><p>Škola pro 21. století: umělá inteligence, robotika a spolupráce škol s firmami v regionu.</p></div>
+    <div class="area dig"><div><span class="tag">Digitální stát</span><h3>Vývoj IT systémů pro veřejnou správu</h3><p>Metodu převádíme do softwaru. Data o území, rizicích a dohodách mají mít úřady po ruce, ne v šuplíku jednoho týmu.</p></div>
+      <div class="sys"><b>StateOS</b><p>Otevřená datová vrstva státu postavená na ontologii. Propojuje oddělená datová sila úřadů, aby spolu spolupracovala. Data zůstávají tam, kde jsou, bez profilování občanů.</p></div>
+      <div class="sys"><b>Polymove</b><p>Řízení mobility pro města, včetně schvalování autonomních vozidel.</p></div>
+      <div class="sys"><b>Pevný bod</b><p>Systematické pochopení území a včasné rizikové signály z dat.</p></div></div>
+  </div>
+</div></section>
+
+<section class="scroller" id="scena">
+  <div class="stage">
+    <div class="back wide" id="back">ŘEŠÍME OBAVY</div>
+    <div class="persp"><div class="obj" id="obj"></div></div>
+    <div class="front wide" id="front">→ BEZ SOUDU</div>
+    <div class="ghost wide">INSTITUT VEŘEJNÝCH PROJEKTŮ</div>
+    <div class="cap" id="cap"></div>
+    <div class="hint" id="hint">Scrollujte: šest fází konfliktu</div>
+  </div>
+</section>
+
+<section class="band" id="vysledek"><div class="in">
+  <span class="kick"></span>
+  <h2 class="wide" style="font-size:clamp(48px,8vw,104px)">Výsledek.</h2>
+  <p class="say">Konflikt vyřešený u stolu nekončí u soudu. <em>Dohoda platí hned</em> a příprava nestojí roky na odvoláních. Kratší příprava znamená kratší nejistotu pro lidi v území, obce i investora.</p>
+</div></section>
+
+<section class="band alt" id="naklady"><div class="in">
+  <span class="kick"></span>
+  <h2>Náklady na řešení konfliktu rostou s každou fází</h2>
+  <p class="lead">Co se ve fázi obavy řeší rozhovorem, řeší se u soudu roky a za desítky milionů. A s každou fází klesá ochota úřadů rozhodovat.</p>
+  <div class="cost">
+    <div class="curve">
+      <svg id="curve" viewBox="0 0 700 330" role="img" aria-label="Náklady konfliktu rostou, ochota úřadů rozhodovat klesá"></svg>
+      <div class="xl" id="xl"></div>
+      <div class="legend"><span><i style="background:var(--win)"></i>Okno nejlevnějšího zásahu</span><span><i style="background:var(--ink)"></i>Náklady a složitost řešení</span><span><i style="background:var(--blue)"></i>Ochota úřadů rozhodovat a schvalovat</span></div>
+      <p class="src">Ilustrativní vývoj nákladů a ochoty úřadů rozhodovat v jednotlivých fázích. Zdroj: IVP.</p>
+    </div>
+    <div class="phases">
+      <div><b>Fáze obavy</b><p>Stačí rozhovor, vysvětlení, korekce projektu.</p></div>
+      <div><b>Fáze médií</b><p>Strany spolu mluví jen přes média a důvěra mizí.</p></div>
+      <div class="hot"><b>Fáze obstrukcí</b><p>Roky zdržení, opakování EIA a povolování od počátku. Nevyhrává nikdo.</p></div>
+    </div>
+  </div>
+  <div class="punch">Každý rok sporu zaplatí všichni: lidé v území, obce i veřejný rozpočet.</div>
+</div></section>
+
+<section class="band" id="vychodisko"><div class="in">
+  <span class="kick"></span>
+  <h2>Největší riziko stavby neleží v dokumentaci</h2>
+  <p class="lead">Správní spis zachycuje důsledky. Příčiny vznikají v území, dlouho předtím. Zpoždění prodražuje stavbu o miliony měsíčně.</p>
+  <div class="stats">
+    <div class="stat"><div class="n">13 let</div><p>průměrná délka přípravy dálnice od kladné EIA po stavební povolení</p></div>
+    <div class="stat"><div class="n">6 let</div><p>zpoždění úseku D35 Opatovice–Opatovec; cena vzrostla zhruba o 7,6 mld. Kč</p></div>
+    <div class="stat"><div class="n">19 z 21</div><p>modernizovaných úseků D1 nabralo zpoždění kvůli nedostatkům v přípravě</p></div>
+  </div>
+  <p class="src">Zdroj: kontrolní závěry NKÚ (D35 22/08, modernizace D1, délka přípravy dálnic).</p>
+</div></section>
+
+<section class="pilscroll alt" id="pilir"><div class="pilstage"><div class="in pilin">
+  <span class="kick"></span>
+  <h2>Čtvrtý pilíř: dozor a správa rizik v území</h2>
+  <p class="lead pilcap" id="pilcap">Stavbu hlídají tři dozory. Území, kde se o ní rozhoduje a kde vzniká největší zpoždění, dnes nehlídá nikdo.</p>
+  <div class="deck" id="pillars"></div>
+  <svg class="wires" id="links" aria-hidden="true"></svg>
+  <div class="protects" id="protects"><span>Hlas lidí v území</span><span>Potřeby obcí</span><span>Harmonogram a rozpočet</span><span>Důvěra veřejnosti</span></div>
+</div></div></section>
+
+<section class="band" id="postup"><div class="in">
+  <span class="kick"></span>
+  <h2>Jak pracujeme: od dat k rozhodnutí</h2>
+  <p class="lead">Opakovatelný postup, ne improvizace. Konečné rozhodnutí vždy přísluší investorovi, samosprávě nebo příslušnému orgánu.</p>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<section class="band alt" id="lide"><div class="in">
+  <span class="kick"></span>
+  <h2>Práce s lidmi není manipulace, ale pochopení jejich potřeb</h2>
+  <p class="lead">IVP neřídí stakeholdery. Zvyšuje kvalitu rozhodování tam, kde se střetávají legitimní, ale protichůdné zájmy.</p>
+  <div class="zones">
+    <div class="zone no"><h3>Nesbíráme a nepoužíváme</h3><ul><li>Děti a rodina</li><li>Zdraví a víra</li><li>Bydliště soukromých osob</li><li>Finance a soukromý život mimo veřejnou roli</li></ul></div>
+    <div class="zone keep"><h3>Uchováváme jako pracovní data</h3><ul><li>Zápisy z jednání</li><li>Kontakty v pracovní roli</li><li>Mapa zájmů a obav</li><li>Agregovaný sentiment z médií</li></ul></div>
+    <div class="zone act"><h3>Jednáme ve veřejné roli</h3><ul><li>Veřejné výroky a postoje</li><li>Role: starosta, spolek a další</li><li>Úřední podání, například k EIA</li><li>Veřejná jednání a média</li></ul></div>
+  </div>
+  <div class="rules">
+    <div><span class="eyebrow">Pět pravidel komunikace</span><ol><li>Vysvětlujeme, nepřesvědčujeme za každou cenu.</li><li>Rozlišujeme fakta, hodnoty a zájmy.</li><li>Nepředstíráme konsenzus.</li><li>Oddělujeme interní analýzu od veřejné argumentace.</li><li>Zachováváme autonomii druhé strany: člověk má právo projekt odmítnout.</li></ol></div>
+    <div class="quote"><small>Jak poznat, že je práce IVP férová</small>„Dokázali bychom tento výstup obhájit před člověkem, jehož se týká, kdybychom mu ukázali, jaká data jsme použili, proč jsme je použili a jaký závěr jsme z nich vyvodili?“</div>
+  </div>
+</div></section>
+
+<section class="band" id="principy"><div class="in">
+  <span class="kick"></span>
+  <h2>Pět principů legitimity</h2>
+  <p class="lead">Každý projekt hodnotíme podle objektivních dat, reálných dopadů na území, zákonných požadavků a veřejného zájmu. Nikoli podle politické příslušnosti, ekonomických zájmů nebo mediálního tlaku.</p>
+  <div class="princ">
+    <div><b>Nestrannost</b><p>Neprosazujeme předem žádnou variantu. Zkoumáme všechny možnosti.</p></div>
+    <div><b>Transparentnost</b><p>Podporujeme otevřenou komunikaci mezi všemi aktéry v území.</p></div>
+    <div><b>Odbornost</b><p>Vycházíme z dat, odborných studií a analýz.</p></div>
+    <div><b>Veřejný zájem</b><p>Posuzujeme širší dopady na území, přírodu i obyvatele.</p></div>
+    <div><b>Respekt</b><p>Respektujeme legitimní názory a obavy všech stran.</p></div>
+  </div>
+  <div class="bounds">
+    <h3>Hranice naší působnosti</h3>
+    <div class="nots"><span>Neprovádíme lobbing</span><span>Nevedeme politické kampaně</span><span>Nezastupujeme účastníky řízení</span><span>Nepřipravujeme dokumentaci EIA</span><span>Nerozhodujeme o variantách</span><span>Nenahrazujeme státní správu</span></div>
+    <p class="src">Institut nenahrazuje EIA, územní ani stavební řízení. Výběr řešení vždy náleží veřejné správě a voleným zástupcům.</p>
+  </div>
+</div></section>
+
+<section class="band alt" id="faq"><div class="in">
+  <span class="kick"></span>
+  <h2>Časté otázky</h2>
+  <div class="faq">
+    <details><summary>Jste lobbistická organizace?</summary><p>Ne. Nepřesvědčujeme veřejnost ani orgány veřejné moci o konkrétním rozhodnutí. Poskytujeme nezávislou analytickou a koordinační podporu.</p></details>
+    <details><summary>Prosazujete konkrétní stavby a varianty?</summary><p>Ne. Posuzujeme procesy a dopady z odborného hlediska. Finální rozhodnutí přísluší investorům, samosprávám a správním orgánům.</p></details>
+    <details><summary>Kdo vás financuje?</summary><p>Každý projekt zveřejňuje svého objednatele v rozsahu, který vyžaduje smlouva a platné právní předpisy.</p></details>
+    <details><summary>Jak zajišťujete nestrannost?</summary><p>Každý výstup stojí na datech, schválené dokumentaci a veřejně ověřitelných podkladech.</p></details>
+  </div>
+</div></section>
+
+<section class="band" id="reference"><div class="in">
+  <span class="kick"></span>
+  <h2>Registr referencí</h2>
+  <p class="lead">Respektujeme důvěrnost klientů. Reference zveřejňujeme jen s jejich souhlasem.</p>
+  <table class="reg"><thead><tr><th>Kategorie</th><th>Stav projektu</th></tr></thead><tbody>
+    <tr><td>Dopravní infrastruktura</td><td>V realizaci</td></tr>
+    <tr><td>Dopravní infrastruktura</td><td>Dokončen</td></tr>
+    <tr><td>Energetika</td><td>V přípravě</td></tr>
+    <tr><td>Strategické plánování</td><td>Dokončen</td></tr>
+    <tr><td>Smart Mobility</td><td>Dokončen</td></tr>
+    <tr><td>Občanská iniciativa</td><td>Probíhající</td></tr>
+    <tr><td>Občanská iniciativa</td><td>Probíhající</td></tr>
+  </tbody></table>
+</div></section>
+
+<section class="band alt" id="tym"><div class="in">
+  <span class="kick"></span>
+  <h2>Náš tým</h2>
+  <p class="lead">Nestojíme na ničí straně. Sedíme mezi stranami a pomáháme jim najít řešení, které unesou všichni. Mluvíme odborným jazykem investora i jazykem lidí v území.</p>
+  <div class="team">
+    <div class="person"><b>Ing. Radim Fišer, PMP</b><span>Vedení programu</span><ul><li>44 měsíců práce s územím na D0</li><li>Podpora ŘSD Správa Jihlava na obchvatu Třebíče</li><li>Projektové řízení (PMP), stakeholder management</li></ul></div>
+    <div class="person muted"><b>Terénní práce a vztahy s obcemi</b><span>Poznáme se na projektu</span><ul><li>Jednání se starosty</li><li>Terénní sběr a analýza dat z dotčených obcí</li></ul></div>
+    <div class="person muted"><b>AI strategie a analytika</b><span>Poznáme se na projektu</span><ul><li>Systém Pevný bod pro systematické pochopení území</li><li>Včasná identifikace rizikových signálů z dat</li></ul></div></div>
+  </div>
+  
+</div></section>
+
+<section class="band dark" id="kontakt"><div class="in contact">
+  <div><img class="clogo" src="logo-white.png" alt="IVP — Institut veřejných projektů" width="230" height="64"><div class="big wide">Zveme ke stolu.</div></div>
+  <div>
+    <a class="cta light" href="#kontakt" data-book>Pojďme to probrat</a>
+    <p class="lead" style="margin:24px 0">Víme, že konflikt je nepříjemný. Nejste v tom sami. Hledáme řešení společně. Nové řešení musí sloužit všem: lidem v území, obcím i investorovi. Začínáme diagnostikou území; za 6–8 týdnů mají všechny strany společný obraz situace.</p>
+    <dl>
+      <dt>Jednatel</dt><dd>Ing. Radim Fišer, PMP</dd>
+      <dt>E-mail</dt><dd>radim.fiser@ivp.center</dd>
+      <dt>Web</dt><dd>ivp.center</dd>
+    </dl>
+  </div>
+</div></section>
+
+
+<div class="book" id="book" role="dialog" aria-modal="true" aria-labelledby="bookh" hidden>
+  <div class="bookin">
+    <button class="bx" type="button" id="bookx" aria-label="Zavřít">×</button>
+    <h2 id="bookh">Domluvit setkání</h2>
+    <p class="bsub">Hodina s Radimem Fišerem, osobně nebo online. Vyberte den a čas.</p>
+    <div class="bdays" id="bdays" role="tablist" aria-label="Den"></div>
+    <div class="bslots" id="bslots"></div>
+    <form class="bform" id="bform" hidden>
+      <p class="bpick" id="bpick"></p>
+      <label>Jméno a příjmení<input name="n" required autocomplete="name"></label>
+      <label>Organizace<input name="o" autocomplete="organization"></label>
+      <label>E-mail<input name="e" type="email" required autocomplete="email"></label>
+      <label>O čem chcete mluvit<textarea name="t" rows="3"></textarea></label>
+      <div class="bact"><button class="cta" type="submit">Odeslat žádost o termín</button><button class="bback" type="button" id="bback">Jiný čas</button></div>
+      <div class="bnote" id="bnote">Odesláním se otevře e-mail na radim.fiser@ivp.center s vybraným termínem. Termín potvrdíme pozvánkou do kalendáře.</div>
+    </form>
+    <p class="bfoot">Volné termíny podle kalendáře ke 3. 12. 2026. Nevyhovuje žádný? Napište na radim.fiser@ivp.center.</p>
+  </div>
+</div>
+<footer><span>Institut veřejných projektů</span><span>Data. Důvěra. Dopad.</span><a href="mailto:radim.fiser@ivp.center">radim.fiser@ivp.center</a></footer>
+
+<script>
+{
+const G='#b8923a';
+const L=[
+  {k:'Obava',w:'OBAVA',f:'→ ROZHOVOR',c:6,o:100,d:'Lidé se o stavbě dozvědí z fámy. Mají otázky k hluku, dopravě pod okny a hodnotě domova. Mají na odpověď nárok.',r:['Nasloucháme obavám a doplňujeme chybějící informace','Vysvětlujeme včas a srozumitelně','Navrhujeme úpravy projektu tam, kde má obava věcný základ']},
+  {k:'Petice',w:'PETICE',f:'→ ODPOVĚĎ',c:10,o:85,d:'Obavy dostanou podpisy. Obec potřebuje odpovědi a investor potřebuje vědět, co lidé chtějí.',r:['Věcná odpověď na každý bod petice','Setkání s autory u jednoho stolu','Společný faktický základ pro lidi, obec i investora']},
+  {k:'Spolek',w:'SPOLEK',f:'→ U STOLU',c:20,o:65,d:'Lidé se organizují a spolek vstupuje do řízení. Je to legitimní hlas, který chce být slyšen.',r:['Mapa zájmů a potřeb, ne mapa nepřátel','Propojení obcí, spolků, kraje, vlastníků a investora','Varianty a kompromisy, které unesou všichni']},
+  {k:'Média',w:'MÉDIA',f:'→ FAKTA',c:36,o:48,d:'Téma převezme tisk. Strany spolu přestávají mluvit a vzkazují si přes média.',r:['Vracíme debatu k ověřitelným faktům','Překládáme odborný jazyk do srozumitelného','Otevíráme místo, kde strany mluví spolu, ne o sobě']},
+  {k:'Politika',w:'POLITIKA',f:'→ DOHODA',c:60,o:33,d:'Stavba se stává politickým tématem zastupitelstev a kraje. Rozhodování se zpomaluje.',r:['Stejné podklady pro všechny volené zástupce','Hledání dohody mezi samosprávami a investorem','Konkrétní výstup: plánovací smlouva']},
+  {k:'Soud',w:'SOUD',f:'→ JEDNÁNÍ',c:100,o:20,d:'Nejdražší fáze pro všechny: roky zdržení, opakování EIA a povolování. Nevyhrává nikdo.',r:['Hledáme, co lze ještě dohodnout mimo soud','Kontrola konzistence dokumentace EIA předem','Registr závazků, které strany v území daly']}
+];
+const S=[
+  ()=>[[90,110],[300,90],[200,200],[110,300],[310,290],[220,340]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="currentColor"/><circle cx="${x}" cy="${y}" r="20" fill="none" stroke="currentColor" opacity=".22"/>`).join(''),
+  ()=>`<rect x="110" y="70" width="180" height="250" rx="4" fill="none" stroke="currentColor" stroke-width="2"/>${[0,1,2,3,4,5,6].map(j=>`<line x1="135" y1="${110+j*26}" x2="${j%3==2?215:265}" y2="${110+j*26}" stroke="currentColor" stroke-width="3" opacity=".35"/>`).join('')}<path d="M140 300 q20 -24 40 0 t40 0 t40 0" fill="none" stroke="${G}" stroke-width="3"/>`,
+  ()=>{const p=[[150,150],[190,130],[230,160],[170,200],[215,210],[250,240],[180,250],[140,230]];let s='';p.forEach((a,i)=>p.slice(i+1).forEach(b=>{if(Math.hypot(a[0]-b[0],a[1]-b[1])<70)s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="currentColor" opacity=".4"/>`}));p.forEach(([x,y])=>s+=`<circle cx="${x}" cy="${y}" r="6" fill="currentColor"/>`);return s+`<circle cx="195" cy="195" r="100" fill="none" stroke="${G}" stroke-width="1.6" opacity=".7"/>`},
+  ()=>`<circle cx="200" cy="200" r="14" fill="${G}"/>${[1,2,3,4].map(i=>`<path d="M${200-i*38} ${200-i*30} A ${i*48} ${i*48} 0 0 1 ${200+i*38} ${200-i*30}" fill="none" stroke="currentColor" stroke-width="${5-i}" opacity="${1-i*.18}"/><path d="M${200-i*38} ${200+i*30} A ${i*48} ${i*48} 0 0 0 ${200+i*38} ${200+i*30}" fill="none" stroke="currentColor" stroke-width="${5-i}" opacity="${1-i*.18}"/>`).join('')}`,
+  ()=>{let s='';for(let r=0;r<4;r++){const R=70+r*32,n=7+r*3;for(let k=0;k<n;k++){const a=Math.PI*(k/(n-1));s+=`<circle cx="${200-R*Math.cos(a)}" cy="${280-R*Math.sin(a)}" r="7" fill="${k<n*.45?G:'currentColor'}" opacity="${k<n*.45?1:.55}"/>`}}return s+`<rect x="170" y="290" width="60" height="40" fill="currentColor"/>`},
+  ()=>`<path d="M90 150 L200 90 L310 150 Z" fill="none" stroke="${G}" stroke-width="5" stroke-linejoin="round"/><line x1="90" y1="165" x2="310" y2="165" stroke="currentColor" stroke-width="5"/>${[115,165,235,285].map(x=>`<line x1="${x}" y1="180" x2="${x}" y2="285" stroke="currentColor" stroke-width="9"/>`).join('')}<rect x="80" y="295" width="240" height="14" fill="currentColor"/><rect x="65" y="315" width="270" height="10" fill="currentColor" opacity=".6"/>`
+];
+const route=`<path d="M40 340 C 120 320, 110 220, 190 200 S 300 120, 360 60" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round"/><path d="M40 340 C 120 320, 110 220, 190 200 S 300 120, 360 60" fill="none" stroke="var(--card)" stroke-width="2" stroke-dasharray="10 10"/>${[[40,340],[190,200],[360,60]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="${G}" stroke="var(--card)" stroke-width="3"/>`).join('')}`;
+const obj=document.getElementById('obj');
+obj.innerHTML=L.map((l,i)=>`<div class="plate"><i>Fáze ${i+1} · ${l.k}</i><svg viewBox="0 0 400 400">${S[i]()}</svg></div>`).join('')+`<div class="plate res"><i>Klid v území</i><svg viewBox="0 0 400 400">${route}</svg></div>`;
+const plates=[...obj.children],res=plates.pop();
+
+/* sekce */
+document.getElementById('steps').innerHTML=[
+  ['Nasloucháme','Nezačínáme řešením, ale pochopením problému.','Mapování obav a chybějících informací v území.'],
+  ['Analyzujeme','Rizika, konflikty, příležitosti a dopady.','Mapa aktérů a reálných rozhodovacích pravomocí.'],
+  ['Vizualizujeme','Složité informace v srozumitelné podobě.','Mapy a schémata pro jednání s obcemi a veřejností.'],
+  ['Koordinujeme','Sladění postupu aktérů, ne náhrada rozhodování.','Propojení obcí, ŘSD, kraje a vlastníků.'],
+  ['Doporučujeme','Opatření z dat a veřejného zájmu.','Posun k dohodě: plánovací smlouva, povolení.']].map(([h,t,u],i)=>`<div><span class="no">Krok ${i+1}</span><b>${h}</b><p>${t}</p><p class="app">U staveb: ${u}</p></div>`).join('');
+
+
+/* čtyři dozory: ilustrace */
+{
+const N='#0c224b',Gd='#b8923a',sky='var(--skyc)';
+const ground=(c1,c2)=>`<rect x="0" y="150" width="320" height="90" fill="${c1}"/><rect x="0" y="150" width="320" height="6" fill="${c2}"/>`;
+const scenes=[
+ /* geologický: řez podložím, vrtná souprava, vrtné jádro */
+ `<rect width="320" height="240" fill="#e9eef7"/><rect x="0" y="120" width="320" height="30" fill="#c9b48a"/><rect x="0" y="150" width="320" height="34" fill="#a98f63"/><rect x="0" y="184" width="320" height="56" fill="#7d6a4b"/>
+  ${[30,80,140,200,260,300].map((x,i)=>`<circle cx="${x}" cy="${200+(i%3)*10}" r="${4+i%3*2}" fill="#5f5038"/>`).join('')}
+  <path d="M0 150 Q80 140 160 152 T320 148" fill="none" stroke="#8a7550" stroke-width="2"/>
+  <rect x="148" y="40" width="10" height="82" fill="${N}"/><path d="M136 122 L153 34 L170 122" fill="none" stroke="${N}" stroke-width="5"/><rect x="128" y="112" width="52" height="12" rx="2" fill="${Gd}"/>
+  <rect x="150" y="124" width="6" height="96" fill="${N}" opacity=".85"/>
+  <g transform="translate(220 52)"><rect width="74" height="20" rx="10" fill="#c9b48a"/><rect x="20" width="22" height="20" fill="#a98f63"/><rect x="42" width="32" height="20" rx="0" fill="#7d6a4b"/><rect x="62" width="12" height="20" rx="10" fill="#7d6a4b"/><text x="0" y="36" font-size="11" fill="${N}" font-family="Inter">vrtné jádro</text></g>
+  <g transform="translate(40 84)"><circle cx="10" cy="6" r="7" fill="${Gd}"/><rect x="4" y="13" width="12" height="22" rx="3" fill="${N}"/><rect x="5" y="35" width="4" height="16" fill="${N}"/><rect x="11" y="35" width="4" height="16" fill="${N}"/></g>`,
+ /* technický: most ve výstavbě, jeřáb, nivelační přístroj */
+ `<rect width="320" height="240" fill="#e9eef7"/>${ground('#c7cfdd','#aab4c6')}
+  <rect x="40" y="96" width="240" height="12" fill="${N}"/>${[70,160,250].map(x=>`<rect x="${x-7}" y="108" width="14" height="44" fill="#4a5d82"/>`).join('')}
+  <rect x="200" y="84" width="80" height="12" fill="${N}" opacity=".35" stroke="${N}" stroke-dasharray="4 3"/>
+  <rect x="226" y="20" width="6" height="76" fill="${Gd}"/><rect x="180" y="20" width="110" height="6" fill="${Gd}"/><line x1="268" y1="26" x2="268" y2="58" stroke="${N}" stroke-width="2"/><rect x="258" y="58" width="20" height="10" fill="${N}"/>
+  <g transform="translate(44 170)"><line x1="0" y1="40" x2="12" y2="0" stroke="${N}" stroke-width="3"/><line x1="24" y1="40" x2="12" y2="0" stroke="${N}" stroke-width="3"/><line x1="12" y1="40" x2="12" y2="0" stroke="${N}" stroke-width="3"/><rect x="0" y="-12" width="26" height="12" rx="2" fill="${Gd}"/><circle cx="26" cy="-6" r="4" fill="${N}"/></g>
+  <g transform="translate(92 160)"><path d="M2 6 Q10 -4 18 6 Z" fill="${Gd}"/><rect x="4" y="8" width="12" height="22" rx="3" fill="#f08a24"/><rect x="5" y="30" width="4" height="18" fill="${N}"/><rect x="11" y="30" width="4" height="18" fill="${N}"/><rect x="16" y="14" width="14" height="10" fill="#fff" stroke="${N}"/></g>`,
+ /* autorský: výkres, kóty, tužka, kružítko */
+ `<rect width="320" height="240" fill="#e9eef7"/><g transform="rotate(-4 160 120)"><rect x="40" y="28" width="240" height="180" fill="#f8fafc" stroke="#aab4c6"/>
+  ${Array.from({length:12},(_,i)=>`<line x1="${40+i*20}" y1="28" x2="${40+i*20}" y2="208" stroke="#dfe5ef"/>`).join('')}${Array.from({length:9},(_,i)=>`<line x1="40" y1="${28+i*20}" x2="280" y2="${28+i*20}" stroke="#dfe5ef"/>`).join('')}
+  <path d="M60 170 C110 160 120 100 170 92 S240 60 262 48" fill="none" stroke="${N}" stroke-width="8"/><path d="M60 170 C110 160 120 100 170 92 S240 60 262 48" fill="none" stroke="#f8fafc" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <line x1="60" y1="190" x2="170" y2="190" stroke="${Gd}" stroke-width="1.5"/><line x1="60" y1="184" x2="60" y2="196" stroke="${Gd}" stroke-width="1.5"/><line x1="170" y1="184" x2="170" y2="196" stroke="${Gd}" stroke-width="1.5"/><text x="96" y="186" font-size="10" fill="${Gd}" font-family="Inter">1 344 m</text>
+  <rect x="200" y="160" width="70" height="38" fill="none" stroke="${N}"/><line x1="200" y1="172" x2="270" y2="172" stroke="${N}"/></g>
+  <g transform="translate(236 120) rotate(35)"><rect width="10" height="96" fill="${Gd}"/><path d="M0 96 L5 110 L10 96 Z" fill="${N}"/></g>
+  <g transform="translate(60 40)"><line x1="0" y1="0" x2="-14" y2="60" stroke="${N}" stroke-width="3"/><line x1="0" y1="0" x2="18" y2="58" stroke="${N}" stroke-width="3"/><circle r="5" fill="${N}"/></g>`,
+ /* území: obce, trasa, lidé, dialog */
+ `<rect width="320" height="240" fill="#18315c"/><path d="M0 150 Q80 120 160 140 T320 128 V240 H0Z" fill="#21406f"/><path d="M0 180 Q100 160 180 176 T320 170 V240 H0Z" fill="#2a4c80"/>
+  <path d="M-10 220 C80 200 120 150 180 140 S280 100 330 70" fill="none" stroke="#0a1a38" stroke-width="12"/><path d="M-10 220 C80 200 120 150 180 140 S280 100 330 70" fill="none" stroke="${Gd}" stroke-width="2" stroke-dasharray="8 7"/>
+  ${[[40,140],[64,146],[230,126],[256,120],[120,182]].map(([x,y])=>`<g transform="translate(${x} ${y})"><rect x="-9" y="-10" width="18" height="14" fill="#e9eef7"/><path d="M-11 -10 L0 -20 L11 -10Z" fill="${Gd}"/></g>`).join('')}
+  ${[[70,60],[120,48],[170,64]].map(([x,y],i)=>`<g transform="translate(${x} ${y})"><circle r="9" fill="${i==1?Gd:'#e9eef7'}"/><rect x="-10" y="11" width="20" height="22" rx="8" fill="${i==1?Gd:'#e9eef7'}"/></g>`).join('')}
+  <path d="M84 30 h44 a6 6 0 0 1 6 6 v14 a6 6 0 0 1 -6 6 h-30 l-10 8 v-8 h-4 a6 6 0 0 1 -6 -6 v-14 a6 6 0 0 1 6 -6z" fill="#fff" opacity=".95"/>${[0,1,2].map(i=>`<circle cx="${98+i*12}" cy="43" r="2.6" fill="${N}"/>`).join('')}
+  <g transform="translate(246 40)"><circle r="18" fill="none" stroke="${Gd}" stroke-width="2"/><circle r="30" fill="none" stroke="${Gd}" stroke-opacity=".5"/><circle r="4" fill="${Gd}"/></g>`
+];
+const P=[
+ ['Geologický dozor','Hlídá podloží: odpovídá geologie skutečnosti průzkumu?'],
+ ['Technický dozor','Hlídá kvalitu a postup stavebních prací za investora.'],
+ ['Autorský dozor','Hlídá soulad stavby s projektovou dokumentací.'],
+ ['Dozor a správa rizik v území','Hlídá území a jeho lidi: obavy, potřeby a dohody, na kterých stavba stojí.']
+];
+document.getElementById('pillars').innerHTML=P.map(([h,t],i)=>`<div class="pil${i==3?' ivp':''}"><div class="pic"><svg viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${h}">${scenes[i]}</svg></div><div class="tx"><span class="no">${i+1}. pilíř</span><b>${h}</b><p>${t}</p></div></div>`).join('');
+}
+
+
+
+/* Karlův most z cihel: staví se scrollem. 16 oblouků, 15 pilířů, Staroměstská a Malostranské mostecké věže */
+{
+const cv=document.getElementById('bricks'),wrap=document.getElementById('uvodwrap');
+if(cv&&cv.getContext){
+const ctx=cv.getContext('2d'),VX0=-70,VY0=0,VW=1680,VH=470,WATER=330;
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const X0=120,X1=1400,SPAN=(X1-X0)/16,PW=18;        /* most mezi věžemi, 16 polí */
+const piers=Array.from({length:15},(_,i)=>X0+(i+1)*SPAN);
+const DECK=236,CROWN=262,SPRING=300,BOT=344;
+function inArch(x,y){const i=Math.floor((x-X0)/SPAN);if(i<0||i>15)return false;
+  const l=X0+i*SPAN+(i===0?0:PW/2),r=X0+(i+1)*SPAN-(i===15?0:PW/2),cx=(l+r)/2,rx=(r-l)/2,ry=(SPRING-CROWN)+40;
+  if(y<CROWN)return false;const dy=(y-(SPRING+40))/ry,dx=(x-cx)/rx;return dx*dx+dy*dy<1||(y>SPRING&&Math.abs(x-cx)<rx)}
+const P=d=>new Path2D(d),test=document.createElement('canvas').getContext('2d');
+const towers=[
+ P('M40 345 V128 H120 V345Z'),P('M34 134 H126 V118 H34Z'),P('M40 118 L80 34 L120 118Z'),
+ P('M34 118 L40 92 L46 118Z'),P('M114 118 L120 92 L126 118Z'),
+ P('M1400 345 V150 H1468 V345Z'),P('M1394 156 H1474 V142 H1394Z'),P('M1400 142 L1434 62 L1468 142Z'),
+ P('M1468 345 V244 H1492 V345Z'),
+ P('M1492 345 V214 H1540 V345Z'),P('M1488 216 L1516 182 L1544 216Z')
+];
+const gates=[P('M64 345 V292 Q80 270 96 292 V345Z'),P('M1420 345 V296 Q1434 278 1448 296 V345Z'),P('M1504 345 V300 Q1516 286 1528 300 V345Z')];
+const wins=[[56,170,8,16],[96,170,8,16],[74,210,12,20],[1410,184,14,20],[1444,184,14,20],[1427,226,14,20],[1510,240,8,12]];
+function inside(x,y){
+  if(towers.some(p=>test.isPointInPath(p,x,y)))return !gates.some(p=>test.isPointInPath(p,x,y));
+  if(x<X0||x>X1||y<DECK||y>BOT)return false;
+  if(y>SPRING){return piers.some(px=>Math.abs(x-px)<PW/2)}
+  return !inArch(x,y)}
+/* silueta mostu pro ořez kamenů: mostovka s oblouky, pilíře, věže */
+const SIL=new Path2D();
+{const p=new Path2D();p.moveTo(X0,DECK);p.lineTo(X1,DECK);p.lineTo(X1,SPRING);
+  for(let i=15;i>=0;i--){const l=X0+i*SPAN+(i===0?0:PW/2),r=X0+(i+1)*SPAN-(i===15?0:PW/2),cx=(l+r)/2,rx=(r-l)/2;
+    p.ellipse(cx,SPRING,rx,SPRING-CROWN,0,0,Math.PI,true);
+    if(i>0){const px=X0+i*SPAN;p.lineTo(px+PW/2,BOT);p.lineTo(px-PW/2,BOT);p.lineTo(px-PW/2,SPRING)}}
+  p.lineTo(X0,DECK);p.closePath();SIL.addPath(p);towers.forEach(t=>SIL.addPath(t))}
+/* velké pískovcové kvádry v řádcích, různé délky, vazba na přeskáčku */
+const SH=12,bricks=[];
+{let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ for(let y=BOT-SH,row=0;y>20;y-=SH,row++){let x=20-(row%2)*14;
+   while(x<1560){const w=20+Math.round(rnd()*16),cx=x+w/2,cy=y+SH/2;
+     const hit=[[cx,cy],[x+2,y+2],[x+w-2,y+2],[x+2,y+SH-2],[x+w-2,y+SH-2]].some(([px,py])=>test.isPointInPath(SIL,px,py));
+     if(hit)bricks.push({x,y,w,h:SH,a:.72+rnd()*.28,d:(cx-20)*2.1+row*14+rnd()*160});
+     x+=w}}}
+const BW=24,BH=SH;
+/* sedm hodnot, na kterých se shodneme, na pilířích mostu (2., 4., … 14. pilíř) */
+const VALS=[
+ ['Bezpečí',2,175,1],['Zdraví a klid',4,410,1],['Férovost',6,175,1],
+ ['Důvěra',8,410,1],['Dostupnost',10,175,1],['Respekt k přírodě',12,410,1],
+ ['Budoucnost\nnašich dětí',14,118,-1]
+].map(([w,pi,ly,dir])=>{const px=piers[pi-1];let best=null,bd=1e9;for(const b of bricks){const d=Math.hypot(b.x+b.w/2-px,b.y+b.h/2-(SPRING+16));if(d<bd){bd=d;best=b}}return {w:w.split('\n'),b:best,ly,dir,px}});
+const END=Math.max(...bricks.map(b=>b.d))+420,FIN2=END+2100,TOTAL=FIN2+200;
+let col={},S=1,TX=0,TY=0,narrow=false,last=-1;
+function colors(){const h=document.querySelector('.hero h1'),cs=getComputedStyle(document.body);
+  col.ink=getComputedStyle(h).color;col.bg=cs.backgroundColor;
+  const pr=document.createElement('span');pr.style.cssText='position:absolute;visibility:hidden;color:var(--hillc);border-color:var(--gold);outline-color:var(--line)';document.body.appendChild(pr);
+  const ps=getComputedStyle(pr);col.water=ps.color;col.gold=ps.borderTopColor;col.line=ps.outlineColor;pr.remove()}
+function size(){const r=cv.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);
+  cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);
+  narrow=cv.width/cv.height<1.6||r.width<720;
+  if(narrow){S=Math.min(cv.height/VH,cv.width/760);TX=cv.width/2-440*S}else{S=Math.min(cv.width/VW,cv.height/VH);TX=(cv.width-VW*S)/2-VX0*S}
+  TY=cv.height-VH*S-VY0*S;colors();last=-1}
+const ez=x=>1-(1-x)**3,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+function progress(){if(rm)return 1;const r=wrap.getBoundingClientRect(),tot=wrap.offsetHeight-innerHeight;return tot>0?cl(-r.top/tot/.85):1}
+function draw(){
+  const p=progress();if(p===last)return;last=p;
+  const t=p*TOTAL,xa=-TX/S,xb=(cv.width-TX)/S;
+  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);
+  ctx.setTransform(S,0,0,S,TX,TY);
+  /* Vltava */
+  ctx.fillStyle=col.water;ctx.fillRect(xa,WATER,xb-xa,VH-WATER);
+  ctx.strokeStyle=col.line;ctx.lineWidth=2;for(let k=0;k<3;k++){ctx.beginPath();for(let x=Math.floor(xa/40)*40;x<xb;x+=40){ctx.moveTo(x+k*13,360+k*30);ctx.lineTo(x+k*13+18,360+k*30)}ctx.stroke()}
+  /* cihly padají shora */
+  ctx.fillStyle=col.ink;
+  ctx.save();ctx.clip(SIL);
+  for(const b of bricks){if(t<b.d+420)continue;ctx.globalAlpha=b.a;ctx.fillRect(b.x+.8,b.y+.8,b.w-1.6,b.h-1.6)}
+  ctx.restore();
+  for(const b of bricks){const k=(t-b.d)/420;if(k<=0||k>=1)continue;const e=ez(k);
+    ctx.globalAlpha=b.a*Math.min(1,k*3);ctx.fillRect(b.x+.8,b.y+.8-(1-e)*(b.y+120),b.w-1.6,b.h-1.6)}
+  ctx.globalAlpha=1;
+  /* hladina přes paty pilířů, okna, sochy po dostavbě */
+  ctx.globalAlpha=.55;ctx.fillStyle=col.water;ctx.fillRect(xa,WATER+4,xb-xa,BOT-WATER);ctx.globalAlpha=1;
+  const fin=cl((t-END+300)/600);
+    if(fin>0){ctx.globalAlpha=fin;ctx.fillStyle=col.bg;gates.forEach(g=>ctx.fill(g));wins.forEach(([x,y,w,h])=>ctx.fillRect(x,y,w,h));
+    ctx.fillStyle=col.ink;ctx.globalAlpha=fin*.4;piers.forEach(px=>{ctx.fillRect(px-4,DECK-14,8,14);ctx.beginPath();ctx.arc(px,DECK-19,4.5,0,7);ctx.fill();ctx.fillRect(px-6,DECK-4,12,4)});ctx.globalAlpha=1}
+  /* cesta od projektu k finální realizaci: šipka po hladině s textem uprostřed */
+  const front=Math.min(X1+20,Math.max(X0,(t-700)/2.1+20));
+  {const dprb=Math.min(2,devicePixelRatio||1),fb=Math.max(16*dprb,26*S),fsm=Math.max(12*dprb,15*S),fm=Math.max(13*dprb,17*S),Y=452;
+   const lab=(txt,sub,x,show)=>{if(show<=0)return;ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=show;ctx.textAlign='center';
+     ctx.fillStyle=col.ink;ctx.font=`800 ${fb}px Archivo, Inter, sans-serif`;ctx.fillText(txt,TX+x*S,TY+418*S);
+     ctx.globalAlpha=show*.7;ctx.font=`500 ${fsm}px Inter, system-ui, sans-serif`;ctx.fillText(sub,TX+x*S,TY+418*S+fsm*1.35);ctx.restore()};
+   lab('Projekt','úvodní analýza',80,cl(t/400));
+   lab('Finální realizace','reálný výsledek',1470,cl((t-END+300)/500));
+   ctx.font=`600 ${fm}px Inter, system-ui, sans-serif`;
+   const msg='Od projektu až po finální realizaci. Jsme tam, kde nás potřebujete.',mw=ctx.measureText(msg).width/S,mx=(X0+X1)/2+60,g0=mx-mw/2-14,g1=mx+mw/2+14,A0=X0+70,A1=X1+10;
+   const head=Math.min(A1,A0+(front-X0)/(X1+20-X0)*(A1-A0));
+   if(head>A0+2){ctx.strokeStyle=col.gold;ctx.lineWidth=2.5;ctx.beginPath();
+     ctx.moveTo(A0,Y);ctx.lineTo(Math.min(head,g0),Y);if(head>g1){ctx.moveTo(g1,Y);ctx.lineTo(head,Y)}ctx.stroke();
+     if(head<g0||head>g1){ctx.fillStyle=col.gold;ctx.beginPath();ctx.moveTo(head+10,Y);ctx.lineTo(head-3,Y-6);ctx.lineTo(head-3,Y+6);ctx.closePath();ctx.fill()}}
+   const mo=cl((head-g0)/(g1-g0));if(mo>0){ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=mo;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=col.ink;ctx.fillText(msg,TX+mx*S,TY+Y*S);ctx.restore()}}
+  /* tři lidé jdou po mostě, jak se staví: člověk z území, obec, investor */
+  {const lead=front-150;
+   if(lead>X0+20){const people=[{h:34,c:col.ink},{h:38,c:col.gold},{h:35,c:col.ink}];ctx.lineCap='round';
+    const gin=cl((t-END)/500);if(gin<1)people.forEach((m,i)=>{let x=Math.min(X1-34-i*22,lead-i*22);if(x<X0+12)return;x=x+(1434-x)*ez(gin);
+      const feet=DECK-1,moving=gin>0||x<X1-34-i*22-1,sw=moving?Math.sin(x/9+i):0,hip=feet-m.h*.45,sh=feet-m.h*.8;
+      ctx.globalAlpha=cl((x-X0-12)/30)*(1-gin);ctx.strokeStyle=m.c;ctx.fillStyle=m.c;ctx.lineWidth=4.2;
+      ctx.beginPath();ctx.moveTo(x,hip);ctx.lineTo(x+sw*7,feet);ctx.moveTo(x,hip);ctx.lineTo(x-sw*7,feet);
+      ctx.moveTo(x,hip);ctx.lineTo(x,sh);ctx.moveTo(x,sh+2);ctx.lineTo(x-sw*6,hip+2);ctx.moveTo(x,sh+2);ctx.lineTo(x+sw*6,hip+2);ctx.stroke();
+      ctx.beginPath();ctx.arc(x,sh-6,5.5,0,7);ctx.fill();ctx.globalAlpha=1});ctx.lineCap='butt'}}
+  /* lidé v oknech věže a česká vlajka */
+  {const W3=[[1417,194,col.ink],[1451,194,col.gold],[1434,236,col.ink]];
+   W3.forEach(([x,y,c],i)=>{const k=cl((t-END-400-i*250)/300);if(k<=0)return;ctx.globalAlpha=k;ctx.fillStyle=c;
+     ctx.beginPath();ctx.arc(x,y-1+(1-k)*6,3.6,0,7);ctx.fill();ctx.beginPath();ctx.moveTo(x-6,y+10);ctx.quadraticCurveTo(x,y+1,x+6,y+10);ctx.closePath();ctx.fill();ctx.globalAlpha=1});
+   const fr=cl((t-END-1250)/800);if(fr>0){const px=1434,top=6,poleTop=62-(62-top)*ez(Math.min(1,fr*1.6));
+     ctx.strokeStyle=col.ink;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(px,64);ctx.lineTo(px,poleTop);ctx.stroke();
+     const fy=60-(60-top-2)*ez(fr)-0,fw=46,fh=30,wv=Math.sin(t/180)*1.5;
+     if(fr>.05){ctx.save();ctx.translate(px+1,fy);
+       const quad=(y0,y1,col_)=>{ctx.fillStyle=col_;ctx.beginPath();ctx.moveTo(0,y0);ctx.quadraticCurveTo(fw/2,y0+wv,fw,y0);ctx.lineTo(fw,y1);ctx.quadraticCurveTo(fw/2,y1+wv,0,y1);ctx.closePath();ctx.fill()};
+       quad(0,fh/2,'#ffffff');quad(fh/2,fh,'#d7141a');
+       ctx.fillStyle='#11457e';ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(fw/2,fh/2);ctx.lineTo(0,fh);ctx.closePath();ctx.fill();
+       ctx.strokeStyle=col.line;ctx.lineWidth=.8;ctx.strokeRect(0,0,fw,fh);ctx.restore()}}}
+  /* sedm pilířů */
+  const dpr=Math.min(2,devicePixelRatio||1),fs=Math.max(13*dpr,18*S),lh=fs*1.15/S;
+  ctx.font=`600 ${fs}px Inter, system-ui, sans-serif`;
+  VALS.forEach(v=>{if(!v.b)return;const k=(t-v.b.d)/420;if(k<=0)return;const e=k>=1?1:ez(k);
+    const bx=v.px,by=SPRING+18-(1-e)*(SPRING+140);
+    ctx.save();ctx.globalAlpha=e;ctx.fillStyle=col.gold;ctx.fillRect(v.px-PW/2+1.5,SPRING+3-(1-e)*(SPRING+140),PW-3,BOT-SPRING-6);ctx.restore();
+    if(narrow)return;const q=cl((t-v.b.d-420)/700);if(q<=0)return;
+    const tw=Math.max(...v.w.map(l=>ctx.measureText(l).width))/S,hw=tw+12/S,L1=Math.abs(v.ly-by),L=L1+hw,d=ez(q)*L;
+    ctx.strokeStyle=col.gold;ctx.lineWidth=1.8;ctx.beginPath();ctx.arc(bx,by,3,0,7);ctx.fill();
+    ctx.beginPath();ctx.moveTo(bx,by);if(d<=L1)ctx.lineTo(bx,by+Math.sign(v.ly-by)*d);else{ctx.lineTo(bx,v.ly);ctx.lineTo(bx+v.dir*(d-L1),v.ly)}ctx.stroke();
+    const r=cl((q-.6)/.4);if(r<=0)return;
+    ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.font=`600 ${fs}px Inter, system-ui, sans-serif`;ctx.globalAlpha=r;ctx.fillStyle=col.ink;ctx.textAlign=v.dir>0?'left':'right';
+    v.w.forEach((l,j)=>ctx.fillText(l,TX+(bx+v.dir*6/S)*S,TY+(v.ly-(v.w.length-1-j)*lh)*S-6));ctx.restore()});
+  hint.style.opacity=p<.03?1:0;
+}
+const hint=document.getElementById('buildhint');
+size();draw();
+let tk=false;addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(()=>{tk=false;draw()})}},{passive:true});
+new ResizeObserver(()=>{size();draw()}).observe(cv);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{colors();last=-1;draw()});
+}
+}
+
+/* sedm pilířů: vyrostou při příchodu */
+{const tp=document.getElementById('temple');if(tp){const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){tp.classList.add('in');o.disconnect()}}),{threshold:.3});o.observe(tp)}}
+
+/* rezervace: volné hodinové termíny z kalendáře radim.fiser@ivp.center (stav ke 3. 12. 2026) */
+{
+const FREE={'2026-12-07':[9,10,11,12,13,14,15,16],'2026-12-08':[11,12,14,15,16],'2026-12-09':[9,10,11,12,13,14,15,16],'2026-12-10':[9,11,12,13,14,15],'2026-12-11':[9,10,11,12,13,14,15,16],
+ '2026-12-14':[9,10,11,12,13,14,15,16],'2026-12-15':[9,10,11,12,13,14,15,16],'2026-12-16':[9,10,11,12,13,14,15,16],'2026-12-17':[9,10,11,12,13,14,15,16],'2026-12-18':[9,10,11,12,13,14,15,16]};
+const DN=['ne','po','út','st','čt','pá','so'];
+const bk=document.getElementById('book'),bd=document.getElementById('bdays'),bs=document.getElementById('bslots'),bf=document.getElementById('bform'),bp=document.getElementById('bpick');
+const today=new Date();today.setHours(0,0,0,0);
+const days=Object.keys(FREE).filter(d=>new Date(d+'T00:00')>today);
+let pick=null,opener=null;
+const lab=d=>{const x=new Date(d+'T00:00');return {w:DN[x.getDay()],dm:x.getDate()+'. '+(x.getMonth()+1)+'.'}};
+function showDay(d){[...bd.children].forEach(b=>b.setAttribute('aria-selected',b.dataset.d===d));
+  bs.innerHTML=FREE[d].map(h=>`<button type="button" data-h="${h}">${h}:00–${h+1}:00</button>`).join('');bs.hidden=false;bf.hidden=true;bs.dataset.d=d}
+bd.innerHTML=days.map(d=>{const l=lab(d);return `<button type="button" role="tab" data-d="${d}">${l.w}<small>${l.dm}</small></button>`}).join('');
+bd.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showDay(b.dataset.d)});
+bs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=bs.dataset.d,h=+b.dataset.h,l=lab(d);
+  pick=`${l.w} ${l.dm} 2026, ${h}:00–${h+1}:00`;bp.textContent='Vybraný termín: '+pick;bs.hidden=true;bf.hidden=false;bf.querySelector('input').focus()});
+document.getElementById('bback').onclick=()=>{bf.hidden=true;bs.hidden=false};
+bf.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(bf);
+  const body=`Dobrý den,\n\nrád(a) bych se setkal(a) v termínu ${pick}.\n\nJméno: ${f.get('n')}\nOrganizace: ${f.get('o')||'-'}\nE-mail: ${f.get('e')}\nTéma: ${f.get('t')||'-'}\n`;
+  const link=document.createElement('a');link.href='mailto:radim.fiser@ivp.center?subject='+encodeURIComponent('Setkání s IVP: '+pick)+'&body='+encodeURIComponent(body);link.target='_blank';link.rel='noopener';document.body.appendChild(link);try{link.click()}catch(_){}link.remove();
+  const n=document.getElementById('bnote');n.innerHTML='';
+  const t=document.createElement('p');t.textContent='Pokud se e-mail neotevřel, zkopírujte žádost a pošlete ji na radim.fiser@ivp.center.';
+  const pre=document.createElement('pre');pre.className='bcopytext';pre.textContent='Předmět: Setkání s IVP: '+pick+'\n\n'+body;
+  const btn=document.createElement('button');btn.type='button';btn.className='cta';btn.textContent='Kopírovat žádost';
+  btn.onclick=async()=>{try{await navigator.clipboard.writeText(pre.textContent);btn.textContent='Zkopírováno'}catch(_){btn.textContent='Označte text a zkopírujte ho ručně'}};
+  n.append(t,pre,btn)});
+function open(e){e.preventDefault();opener=e.currentTarget;bk.hidden=false;if(days.length)showDay(days[0]);bd.querySelector('button')?.focus();document.body.style.overflow='hidden'}
+function close(){bk.hidden=true;document.body.style.overflow='';opener&&opener.focus()}
+document.querySelectorAll('[data-book]').forEach(a=>a.addEventListener('click',open));
+document.getElementById('bookx').onclick=close;
+bk.addEventListener('click',e=>{if(e.target===bk)close()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!bk.hidden)close()});
+}
+
+/* kroky postupu: padají shora, ponoří se do vody, vyplavou a zhoupnou se (řízeno scrollem) */
+{
+const st=document.getElementById('steps');
+if(st&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const cards=[...st.children],rips=cards.map(()=>{const r=document.createElement('span');r.className='rip';r.setAttribute('aria-hidden','true');st.appendChild(r);return r});
+  const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+  function place(){const wl=st.clientHeight*.58;cards.forEach((c,i)=>{const r=rips[i];r.style.left=(c.offsetLeft-c.offsetWidth*.1)+'px';r.style.width=(c.offsetWidth*1.2)+'px';r.style.top=(wl-7)+'px'})}
+  let last=-1;
+  function frame(){const r=st.getBoundingClientRect(),p=cl((innerHeight-r.top)/(innerHeight*.85));if(p===last)return;last=p;
+    const wide=innerWidth>900;
+    cards.forEach((c,i)=>{const q=cl((p-i*.11)/.42);let y,rot=0;
+      if(q<.5){const f=q/.5;y=-(wide?300:140)*(1-f*f)}else{const s=(q-.5)/.5,d=Math.exp(-4*s);y=(wide?24:10)*d*Math.sin(s*3*Math.PI);rot=(wide?2.2:1)*d*Math.sin(s*4*Math.PI+i)}
+      c.style.transform=`translateY(${y}px) rotate(${rot}deg)`;c.style.opacity=String(cl(q*4));
+      const s=(q-.5)/.5,rp=rips[i];if(wide&&s>0&&s<.7){const k=s/.7;rp.style.opacity=String(.7*(1-k));rp.style.transform=`scaleX(${.5+.7*k}) scaleY(${.6+1.2*k})`}else rp.style.opacity='0'});}
+  place();frame();
+  let tk=false;addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(()=>{tk=false;frame()})}},{passive:true});
+  addEventListener('resize',()=>{place();last=-1;frame()});
+}
+}
+/* dozory: naskládání a rozložení */
+{
+const links=document.getElementById('links'),sec=document.getElementById('pilir'),deck=document.getElementById('pillars'),cap=document.getElementById('pilcap'),pro=document.getElementById('protects');
+const cards=[...deck.children];
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ez=x=>x<.5?4*x*x*x:1-(-2*x+2)**3/2;
+const caps=['Stavbu dnes hlídají tři dozory. Každý chrání jinou část rizika.',
+ '1. Geologický dozor hlídá podloží: odpovídá geologie skutečnosti průzkumu?',
+ '2. Technický dozor hlídá kvalitu a postup stavebních prací za investora.',
+ '3. Autorský dozor hlídá soulad stavby s projektovou dokumentací.',
+ '4. Čtvrtý pilíř chybí: území a lidé, kteří v něm žijí. Tady vzniká největší zpoždění.',
+ 'Čtyři dozory vedle sebe. Ten čtvrtý dává hlas území.'];
+const tilt=[-5,4,-2.5,0];
+let geo=null,lastCap=-1,lastP=-1;
+function layout(){
+  deck.style.transform='';deck.style.marginBottom='';
+  const W=deck.clientWidth,cols=W>900?4:2,gap=W>900?16:10,rows=4/cols,lift=cols===4?16:0;
+  const w=(W-gap*(cols-1))/cols;
+  cards.forEach(c=>c.style.width=w+'px');
+  const h=Math.max(...cards.map(c=>c.offsetHeight)),H=h*rows+gap*(rows-1)+lift;
+  deck.style.height=H+'px';
+  const chipsH=getComputedStyle(pro).display==='none'?16:pro.offsetHeight+56;
+  const top=deck.getBoundingClientRect().top-sec.querySelector('.pilstage').getBoundingClientRect().top;
+  const f=Math.min(1,(innerHeight-top-chipsH-12)/H);
+  if(f<1){deck.style.transform=`scale(${f})`;deck.style.transformOrigin='50% 0';deck.style.marginBottom=(-H*(1-f))+'px'}
+  geo={W,w,h,gap,cols,lift,xo:0,sx:(W-w)/2,sy:cols===4?lift:(h*rows+gap)/2-h/2};
+  lastP=-1;
+}
+function frame(){
+  if(!geo)layout();
+  const r=sec.getBoundingClientRect(),tot=sec.offsetHeight-innerHeight;
+  const p=rm?1:cl(-r.top/tot);
+  if(p===lastP)return;lastP=p;
+  const sp=ez(cl((p-.6)/.2));            /* rozložení vedle sebe */
+  cards.forEach((c,i)=>{
+    const t=ez(cl((p-.06-i*.13)/.12));      /* příchod karty na stoh */
+    const fx=geo.xo+(i%geo.cols)*(geo.w+geo.gap), fy=Math.floor(i/geo.cols)*(geo.h+geo.gap)+(geo.cols===4?(i===3?0:geo.lift):0);
+    const stx=geo.sx+i*4, sty=geo.sy-i*6;
+    const x=stx+(fx-stx)*sp, y=(sty+(1-t)*innerHeight*.7)+(fy-sty)*sp;
+    const rot=tilt[i]*(1-sp)*(.6+.4*t);
+    const sc=(i===3?1+.04*(1-sp)*t:1)*(.94+.06*t);
+    c.style.transform=`translate(${x}px,${y}px) rotate(${rot}deg) scale(${sc})`;
+    c.style.opacity=String(t);
+    c.style.zIndex=String(10+i);
+  });
+  const k=p<.12?0:p<.62?Math.min(4,1+Math.floor((p-.12)/.13)):5;
+  if(k!==lastCap){lastCap=k;cap.style.opacity=0;setTimeout(()=>{cap.textContent=caps[k];cap.style.opacity=1},150)}
+  pro.style.opacity=String(sp);pro.style.transform=`translateY(${(1-sp)*16}px)`;
+  /* linie od 4. pilíře ke štítkům */
+  const chips=[...pro.children],box=links.parentElement.getBoundingClientRect();
+  if(getComputedStyle(pro).display==='none'||sp<.99){links.innerHTML='';chips.forEach(c=>c.classList.remove('on'));return}
+  const cr=cards[3].getBoundingClientRect();
+  const x0=cr.left+cr.width/2-box.left,y0=cr.bottom-box.top;
+  links.innerHTML=chips.map((c,i)=>{
+    const lp=ez(cl((p-.82-i*.035)/.08));
+    c.classList.toggle('on',lp>.97);
+    const r=c.getBoundingClientRect(),x1=r.left+r.width/2-box.left,y1=r.top-box.top;
+    const my=y0+(y1-y0)*.55;
+    return `<path pathLength="1" stroke-dasharray="1" stroke-dashoffset="${1-lp}" d="M${x0} ${y0} C ${x0} ${my}, ${x1} ${my}, ${x1} ${y1}"/>${lp>.97?`<circle cx="${x1}" cy="${y1}" r="3.5"/>`:''}`;
+  }).join('')+(p>.82?`<circle cx="${x0}" cy="${y0}" r="5"/>`:'');
+}
+let tk=false;
+addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(()=>{tk=false;frame()})}},{passive:true});
+addEventListener('resize',()=>{geo=null;frame()});
+new ResizeObserver(()=>{geo=null;frame()}).observe(deck);
+frame();
+}
+
+/* křivky nákladů */
+{
+  const sv=document.getElementById('curve'),X0=30,X1=670,Y0=300,Y1=24,N=60;
+  const xs=t=>X0+(X1-X0)*t;
+  const cost=t=>Y0-8-(Y0-Y1-8)*(Math.exp(3.4*t)-1)/(Math.exp(3.4)-1);
+  const will=t=>Y1+(Y0-Y1-30)*(1-Math.exp(-2.6*t))/(1-Math.exp(-2.6));
+  const pts=f=>Array.from({length:N+1},(_,i)=>{const t=i/N;return `${xs(t).toFixed(1)},${f(t).toFixed(1)}`});
+  const c=pts(cost);
+  sv.innerHTML=`<defs><clipPath id="cclip"><rect id="crect" x="${X0}" y="0" width="0" height="${Y0}"/></clipPath></defs>
+  <rect x="${X0}" y="${Y1-10}" width="${(X1-X0)*.2}" height="${Y0-Y1+10}" fill="var(--win)"/>
+  <polygon clip-path="url(#cclip)" points="${c.join(' ')} ${X1},${Y0} ${X0},${Y0}" fill="var(--line)" opacity=".55"/>
+  <line x1="${X0}" y1="${Y0}" x2="${X1}" y2="${Y0}" stroke="var(--mute)"/>
+  ${[0,1,2,3,4,5].map(i=>`<line x1="${xs(i/5)}" y1="${Y0}" x2="${xs(i/5)}" y2="${Y0+6}" stroke="var(--mute)"/>`).join('')}
+  <polyline id="cwill" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" points="${pts(will).join(' ')}" fill="none" stroke="var(--blue)" stroke-width="3.5"/>
+  <polyline id="ccost" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" points="${c.join(' ')}" fill="none" stroke="var(--ink)" stroke-width="3.5"/>
+  <circle id="cdot" cx="${X1}" cy="${cost(1)}" r="7" fill="var(--red)" opacity="0"/>`;
+  /* kreslí se scrollem: nejdřív náklady zleva doprava nahoru, pak ochota úřadů shora dolů */
+  {const rm=matchMedia('(prefers-reduced-motion: reduce)').matches,cc=document.getElementById('ccost'),cw=document.getElementById('cwill'),cr=document.getElementById('crect'),cd=document.getElementById('cdot');
+   const ph=[...document.querySelectorAll('.phases>div')];const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));let last=-1;
+   function fr(){const top=sv.getBoundingClientRect().top,p=rm?1:cl((innerHeight*.85-top)/(innerHeight*.6));if(p===last)return;last=p;
+     const a=cl(p/.55),b=cl((p-.55)/.45);
+     cc.setAttribute('stroke-dashoffset',String(1-a));cr.setAttribute('width',String((X1-X0)*a));cd.setAttribute('opacity',String(cl((a-.95)/.05)));
+     cw.setAttribute('stroke-dashoffset',String(1-b));
+     ph.forEach((d,i)=>{const o=cl((a-[0,.5,.9][i])/.1);d.style.opacity=String(o);d.style.transform=`translateY(${(1-o)*10}px)`})}
+   fr();let tk=false;addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(()=>{tk=false;fr()})}},{passive:true});}
+  document.getElementById('xl').innerHTML=L.map(l=>`<span>${l.k}</span>`).join('');
+}
+
+/* scéna */
+const sc=document.getElementById('scena'),back=document.getElementById('back'),front=document.getElementById('front'),cap=document.getElementById('cap'),hint=document.getElementById('hint');
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ease=x=>x<.5?4*x*x*x:1-(-2*x+2)**3/2;
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const A=.12,B=.11,END=A+B*L.length; /* .78 */
+const ladder=n=>`<div class="ladder">${L.map((_,j)=>`<span class="${j<=n?'on':''}"></span>`).join('')}</div>`;
+const meters=l=>`<div class="meters"><span>Náklady na řešení</span><div class="meter"><span style="width:${l.c}%;background:var(--ink)"></span></div><span>Ochota úřadů</span><div class="meter"><span style="width:${l.o}%;background:var(--blue)"></span></div></div>`;
+const capIntro=`<small>Životní cyklus konfliktu</small><h3>Řešíme obavy, abychom předešli soudu.</h3><p>Víme, že konflikt je nepříjemný. Nejste v tom sami. Obava je signál, že něčí potřeba zůstala bez odpovědi; když ji nikdo neslyší, roste přes petici, spolek, média a politiku až k soudu. V každé fázi zveme ke stolu ty, kterých se týká.</p>`;
+const capEnd=`<small>Výsledek</small><h3>Dohoda místo soudu</h3><p>Obava zachycená včas nedojde k soudu. Stavba pokračuje a území zůstává v klidu.</p>${ladder(L.length)}`;
+let last=-1,stage=-2;
+function fitBig(){for(const el of [back,front]){el.style.fontSize='';const room=innerWidth*(el===front&&innerWidth>900?.6:.9),w=el.scrollWidth;if(w>room)el.style.fontSize=(parseFloat(getComputedStyle(el).fontSize)*room/w)+'px'}}
+function frame(){
+  const r=sc.getBoundingClientRect(),tot=sc.offsetHeight-innerHeight;
+  const p=rm?.5:cl(-r.top/tot);
+  if(p===last)return;last=p;
+  const c=(p-A)/B,cc=cl(c,0,L.length-1);
+  const flat=ease(cl((p-(END+.02))/.14));
+  const rx=58*(1-flat),rz=(-34+p*60)*(1-flat);
+  const gap=Math.min(obj.offsetWidth*.2,80);
+  const shift=innerWidth>900?flat*24:0;
+  obj.style.transform=`translateX(${shift}%) translateY(${shift*1.1}%) scale(${1-flat*.18}) rotateX(${rx}deg) rotateZ(${rz}deg)`;
+  const s=p<A?-1:p<END?Math.min(L.length-1,Math.floor(c)):L.length;
+  plates.forEach((el,i)=>{
+    const appear=i===0?Math.max(.45,cl(c+1)):cl((c-i+.35)*2.5);
+    const act=i===s;
+    const z=(i-cc)*gap+(1-appear)*gap*1.6;
+    el.style.transform=`translateZ(${(z+(act?gap*.25:0))*(1-flat)+i*2}px)`;
+    el.classList.toggle('on',act);
+    el.style.opacity=String(appear*(act||s<0?1:i<s?.5:.85)*(1-flat*.92));
+    el.style.visibility=appear<=.01?'hidden':'visible';
+  });
+  res.style.transform=`translateZ(${14+(1-flat)*gap*2}px)`;
+  res.style.opacity=String(flat);
+  back.style.transform=`translateX(${-p*3}vw)`;
+  front.style.transform=`translateX(${p*2}vw)`;
+  hint.style.opacity=p<.04?1:0;
+  if(s!==stage){stage=s;
+    if(s<0){back.textContent='ŘEŠÍME OBAVY';front.textContent='→ BEZ SOUDU';cap.innerHTML=capIntro}
+    else if(s>=L.length){back.textContent='KLID';front.textContent='V ÚZEMÍ';cap.innerHTML=capEnd}
+    else{const l=L[s];back.textContent=l.w;front.textContent=l.f;cap.innerHTML=`<small>Fáze ${s+1} z ${L.length}</small><h3>${l.k}</h3><p>${l.d}</p>${meters(l)}<div class="lbl">Řešení IVP</div><ul>${l.r.map(x=>`<li>${x}</li>`).join('')}</ul>${ladder(s)}`}
+    fitBig();
+  }
+}
+let tick=false;
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{tick=false;frame()})}},{passive:true});
+addEventListener('resize',()=>{last=-1;frame();fitBig()});
+frame();
+
+const bars=[...document.querySelectorAll('[data-w]')];
+bars.forEach(b=>b.style.width=rm?b.dataset.w+'%':'0%');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){bars.forEach(b=>b.style.width=b.dataset.w+'%');io.disconnect()}}),{threshold:.3});
+{const ch=document.getElementById('chart');if(ch)io.observe(ch)}
+}
+</script>
+</body>
+</html>
