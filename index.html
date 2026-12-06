@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Institut veřejných projektů</title>
-<meta name="description" content="Institut veřejných projektů: nezávislá odborná platforma pro veřejné projekty. Řízení přípravy infrastruktury, dozor a správa rizik v území.">
+<meta name="description" content="Institut veřejných projektů: nezávislá odborná platforma pro veřejné projekty. Řízení přípravy infrastruktury, dozor a správa rizik a závazků v území.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -153,6 +153,10 @@ footer a{color:var(--mute)}
 .path .who{margin:0;font-size:15px;color:var(--mute)}
 .path .cta{align-self:flex-start;margin-top:auto}
 @media(max-width:900px){.paths{grid-template-columns:minmax(0,1fr)}}
+.zmena{margin-top:18px;background:var(--navy);color:#fff;padding:26px 28px;border-left:4px solid var(--gold);display:flex;gap:24px;align-items:center;justify-content:space-between}
+.zmena .tag{font-size:14px;font-weight:600;color:#e6c77a}.zmena h3{margin:6px 0 6px;font-size:24px;line-height:1.2;color:#fff}.zmena p{margin:0;color:#d5dbe8;font-size:17px}
+.zmena .cta.gold{background:var(--gold);color:#0c224b;border-color:var(--gold);white-space:nowrap;flex:none}
+@media(max-width:700px){.zmena{flex-direction:column;align-items:flex-start}.zmena h3{font-size:21px}}
 /* scéna */
 .scroller{height:880vh;position:relative}
 .stage{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}
@@ -316,7 +320,7 @@ footer{padding:28px max(5vw,16px);font-size:13px;color:var(--mute);display:flex;
 <section class="band entry" id="pro-koho"><div class="in">
   <div class="bounds3"><b>Nejsme lobbisté.</b><b>Nerozhodujeme o variantách.</b><b>Nenahrazujeme stát.</b></div>
   <div class="paths">
-    <div class="path"><span class="tag">Jsem investor nebo úřad</span><h3>Dozor a správa rizik v území</h3>
+    <div class="path"><span class="tag">Jsem investor nebo úřad</span><h3>Dozor a správa rizik a závazků v území</h3>
       <ul><li>Diagnostika rizik v území pro konkrétní úsek</li><li>Měsíční registr rizik a závazků v území</li><li>Podklady pro jednání se samosprávami a pro veřejné projednání EIA</li><li>Kontrola konzistence dokumentace EIA</li><li>Briefing pro vedení</li></ul>
       <a class="cta" href="#kontakt" data-book>Domluvit setkání</a></div>
     <div class="path town"><span class="tag">Jsem starosta nebo obec</span><h3>Partner u stolu, ne člověk investora</h3>
@@ -324,6 +328,7 @@ footer{padding:28px max(5vw,16px);font-size:13px;color:var(--mute);display:flex;
       <p class="who">Kdo platí? Objednatele každého projektu říkáme předem a zveřejňujeme ho. Vaše obavy předáváme investorovi beze změny.</p>
       <a class="cta light" href="#kontakt" data-book>Probrat situaci obce</a></div>
   </div>
+  <div class="zmena"><div><span class="tag">Změnovky</span><h3>Děláte velkou změnu na projektu, který už byl oznámen občanům?</h3><p>Kontaktujte nás dříve, než to skončí v tisku a u soudu.</p></div><a class="cta gold" href="#kontakt" data-book>Probrat změnu projektu</a></div>
 </div></section>
 
 
@@ -395,7 +400,7 @@ footer{padding:28px max(5vw,16px);font-size:13px;color:var(--mute);display:flex;
 
 <section class="pilscroll alt" id="pilir"><div class="pilstage"><div class="in pilin">
   <span class="kick"></span>
-  <h2>Čtvrtý pilíř: dozor a správa rizik v území</h2>
+  <h2>Čtvrtý pilíř: dozor a správa rizik a závazků v území</h2>
   <p class="lead pilcap" id="pilcap">Stavbu hlídají tři dozory. Území, kde se o ní rozhoduje a kde vzniká největší zpoždění, dnes nehlídá nikdo.</p>
   <div class="deck" id="pillars"></div>
   <svg class="wires" id="links" aria-hidden="true"></svg>
@@ -588,7 +593,7 @@ const P=[
  ['Geologický dozor','Hlídá podloží: odpovídá geologie skutečnosti průzkumu?'],
  ['Technický dozor','Hlídá kvalitu a postup stavebních prací za investora.'],
  ['Autorský dozor','Hlídá soulad stavby s projektovou dokumentací.'],
- ['Dozor a správa rizik v území','Hlídá území a jeho lidi: obavy, potřeby a dohody, na kterých stavba stojí.']
+ ['Dozor a správa rizik a závazků v území','Hlídá území a jeho lidi: obavy, potřeby a dohody, na kterých stavba stojí.']
 ];
 document.getElementById('pillars').innerHTML=P.map(([h,t],i)=>`<div class="pil${i==3?' ivp':''}"><div class="pic"><svg viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${h}">${scenes[i]}</svg></div><div class="tx"><span class="no">${i+1}. pilíř</span><b>${h}</b><p>${t}</p></div></div>`).join('');
 }
